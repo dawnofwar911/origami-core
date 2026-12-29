@@ -8,7 +8,6 @@ kept in one place so the three apps can't drift apart.
 | Path | What |
 |---|---|
 | `core-protocol/` | Android library `dev.dawnofwar911.core.protocol`, no dependencies. The Enhanced Glance launcher API AIDL (`dev.dawnofwar911.enhancedglance.api.IGlanceProvider` / `IGlanceListener`, launcher API v1) and the wire constants: `GlassKeys` (`dev.dawnofwar911.glass.*`), `HostKey` (`__host__` / `set_host_key`), `LauncherApi`, `GlancePost` (GLANCE_POST / GLANCE_REMOVE), `Packages`, `SigningPins`. |
-| `fixtures/` | Canonical golden fixtures (glance notices, now playing match, feed ranker) every app's parity tests run against. |
 
 Later stages add pure-logic modules (`core-glance`, `core-feed`) one at a time.
 
