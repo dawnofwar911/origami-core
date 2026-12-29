@@ -1,0 +1,5 @@
+// Toolchain matches Origami (gradle/libs.versions.toml: agp 9.5.3, built-in Kotlin, JDK 21).
+// The apps that include :core-protocol supply AGP from their own root build instead.
+plugins {
+    id 'com.android.library' version '9.5.3' apply false
+}

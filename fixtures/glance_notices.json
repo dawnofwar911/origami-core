@@ -1,0 +1,431 @@
+{
+  "fixture": "glance_notices",
+  "version": 2,
+  "about": "GlanceNotices: which Wallet/parcel notifications become Glance cards. Inputs are what a notification carries (no Android types). Missing optional fields mean null/false. 'expect' is what Origami returns today; every app must return the same.",
+  "walletAppName": [
+    {
+      "packageName": "com.google.android.apps.walletnfcrel",
+      "expect": "Google Wallet"
+    },
+    {
+      "packageName": "com.samsung.android.spay",
+      "expect": "Samsung Wallet"
+    },
+    {
+      "packageName": "com.samsung.android.samsungpay.gear",
+      "expect": "Samsung Wallet"
+    },
+    {
+      "packageName": "com.example.app",
+      "expect": null
+    }
+  ],
+  "classifyWallet": [
+    {
+      "name": "boarding pass with gate and time",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Boarding pass",
+        "text": "BA 31 to New York · Gate B12 · Boards 10:15"
+      },
+      "expect": {
+        "kind": "BOARDING_PASS",
+        "reason": "pass"
+      }
+    },
+    {
+      "name": "boarding pass with flight code only",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Your boarding pass",
+        "text": "EZY 8123 London Gatwick to Geneva"
+      },
+      "expect": {
+        "kind": "BOARDING_PASS",
+        "reason": "pass"
+      }
+    },
+    {
+      "name": "boarding pass survives offer wording",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Boarding pass",
+        "text": "Earn bonus points on EZY 8123"
+      },
+      "expect": {
+        "kind": "BOARDING_PASS",
+        "reason": "pass"
+      }
+    },
+    {
+      "name": "football ticket with seat details",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Tottenham v Arsenal",
+        "text": "Your ticket · Section 112 Row K"
+      },
+      "expect": {
+        "kind": "TICKET",
+        "reason": "pass"
+      }
+    },
+    {
+      "name": "train e-ticket on transport category",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Your e-ticket",
+        "text": "Coach C Seat 42 · Platform 4",
+        "category": "transport"
+      },
+      "expect": {
+        "kind": "TICKET",
+        "reason": "pass"
+      }
+    },
+    {
+      "name": "event ticket: soft promo words but has details",
+      "notice": {
+        "packageName": "com.samsung.android.spay",
+        "title": "Enjoy the show",
+        "text": "Your ticket for tonight · Doors open 19:00"
+      },
+      "expect": {
+        "kind": "TICKET",
+        "reason": "pass"
+      }
+    },
+    {
+      "name": "soft promo words, no details, not ongoing",
+      "notice": {
+        "packageName": "com.samsung.android.spay",
+        "title": "Enjoy the show",
+        "text": "Your ticket is in Samsung Wallet"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "promo wording"
+      }
+    },
+    {
+      "name": "loyalty card not ongoing",
+      "notice": {
+        "packageName": "com.samsung.android.spay",
+        "title": "Tesco Clubcard",
+        "text": "Show your card at checkout"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "not ongoing or time-sensitive"
+      }
+    },
+    {
+      "name": "loyalty card ongoing",
+      "notice": {
+        "packageName": "com.samsung.android.spay",
+        "title": "Tesco Clubcard",
+        "text": "Show your card at checkout",
+        "ongoing": true
+      },
+      "expect": {
+        "kind": "PASS",
+        "reason": "pass"
+      }
+    },
+    {
+      "name": "membership card on reminder category",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Gym membership card",
+        "text": "Valid until 31 Dec",
+        "category": "reminder"
+      },
+      "expect": {
+        "kind": "PASS",
+        "reason": "pass"
+      }
+    },
+    {
+      "name": "offer that mentions a purchase",
+      "notice": {
+        "packageName": "com.samsung.android.spay",
+        "title": "Exclusive offer",
+        "text": "Get 20% off your next purchase"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "payment"
+      }
+    },
+    {
+      "name": "pass on a marketing channel id",
+      "notice": {
+        "packageName": "com.samsung.android.spay",
+        "title": "Your pass",
+        "text": "Tap to open",
+        "channelId": "marketing"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "promo channel"
+      }
+    },
+    {
+      "name": "Samsung Wallet Benefits channel name",
+      "notice": {
+        "packageName": "com.samsung.android.spay",
+        "title": "Cinema ticket",
+        "text": "2-for-1 tickets every Wednesday",
+        "channelId": "sw_channel_7",
+        "channelName": "Benefits"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "promo channel"
+      }
+    },
+    {
+      "name": "Google Wallet Offers channel",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Your pass",
+        "text": "Tap to show",
+        "channelId": "offers"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "promo channel"
+      }
+    },
+    {
+      "name": "promo category",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Your pass",
+        "text": "Tap to open",
+        "category": "promo"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "promo category promo"
+      }
+    },
+    {
+      "name": "recommendation category",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Season ticket",
+        "text": "Tap to open",
+        "category": "recommendation"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "promo category recommendation"
+      }
+    },
+    {
+      "name": "payment receipt",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Tesco",
+        "text": "Paid £4.50 with Visa"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "payment"
+      }
+    },
+    {
+      "name": "top-up on the watch wallet",
+      "notice": {
+        "packageName": "com.samsung.android.samsungpay.gear",
+        "title": "Oyster",
+        "text": "Top-up complete"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "payment"
+      }
+    },
+    {
+      "name": "card ending alert",
+      "notice": {
+        "packageName": "com.samsung.android.spay",
+        "title": "Card added",
+        "text": "Your card ending 1234 is ready"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "payment"
+      }
+    },
+    {
+      "name": "offer wording on a ticket",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Season ticket",
+        "text": "Claim a free guest pass this weekend"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "promo wording"
+      }
+    },
+    {
+      "name": "cashback wording on a pass",
+      "notice": {
+        "packageName": "com.samsung.android.spay",
+        "title": "Boots Advantage card",
+        "text": "Cashback on your next shop · Show your card"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "promo wording"
+      }
+    },
+    {
+      "name": "no pass wording",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Google Wallet",
+        "text": "Your wallet is ready to use"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "no pass wording"
+      }
+    },
+    {
+      "name": "not a wallet app",
+      "notice": {
+        "packageName": "com.example.app",
+        "title": "Boarding pass",
+        "text": "BA 31 Gate B12"
+      },
+      "expect": {
+        "kind": null,
+        "reason": "not a wallet app"
+      }
+    },
+    {
+      "name": "event category without pass words",
+      "notice": {
+        "packageName": "com.google.android.apps.walletnfcrel",
+        "title": "Coldplay",
+        "text": "Tonight at Wembley Stadium",
+        "category": "event"
+      },
+      "expect": {
+        "kind": "PASS",
+        "reason": "pass"
+      }
+    }
+  ],
+  "flightCodeIn": [
+    {
+      "text": "Your flight BA0031 departs",
+      "expect": "BA 31"
+    },
+    {
+      "text": "easyJet U2 8123 to Geneva",
+      "expect": "U2 8123"
+    },
+    {
+      "text": "Aegean A3 600 boards at Gate 4",
+      "expect": "A3 600"
+    },
+    {
+      "text": "Q1 2026 results",
+      "expect": null
+    },
+    {
+      "text": "Back at 10 AM 5 days",
+      "expect": null
+    },
+    {
+      "text": "no flight here",
+      "expect": null
+    },
+    {
+      "text": "EZY08123 delayed",
+      "expect": null
+    }
+  ],
+  "parcelState": [
+    {
+      "text": "Your parcel is out for delivery",
+      "expect": "ARRIVING_TODAY"
+    },
+    {
+      "text": "Your parcel was delivered and left in your safe place",
+      "expect": "DELIVERED"
+    },
+    {
+      "text": "Your parcel could not be delivered",
+      "expect": null
+    },
+    {
+      "text": "Hello",
+      "expect": null
+    },
+    {
+      "text": "Your Evri parcel is 3 stops away",
+      "expect": "ARRIVING_TODAY"
+    },
+    {
+      "text": "Delivered today at 10:42 - left with a neighbour",
+      "expect": "DELIVERED"
+    },
+    {
+      "text": "Your parcel will be delivered today",
+      "expect": "ARRIVING_TODAY"
+    },
+    {
+      "text": "Your parcel will be delivered tomorrow",
+      "expect": null
+    },
+    {
+      "text": "Handed to resident at number 8",
+      "expect": "DELIVERED"
+    },
+    {
+      "text": "We attempted to deliver your parcel",
+      "expect": null
+    },
+    {
+      "text": "Your DPD driver Sam is on the way to you",
+      "expect": "ARRIVING_TODAY"
+    },
+    {
+      "text": "Your parcel was delivered today at 10:42",
+      "expect": "DELIVERED"
+    },
+    {
+      "text": "Delivered yesterday at 18:05",
+      "expect": "DELIVERED"
+    },
+    {
+      "text": "Your parcel has been delivered",
+      "expect": "DELIVERED"
+    },
+    {
+      "text": "Royal Mail Delivered today",
+      "expect": "DELIVERED"
+    },
+    {
+      "text": "Delivered today by 6pm",
+      "expect": "ARRIVING_TODAY"
+    },
+    {
+      "text": "Delivery today",
+      "expect": null
+    },
+    {
+      "text": "Arriving today",
+      "expect": "ARRIVING_TODAY"
+    },
+    {
+      "text": "Out for delivery",
+      "expect": "ARRIVING_TODAY"
+    }
+  ]
+}

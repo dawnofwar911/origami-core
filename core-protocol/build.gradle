@@ -1,0 +1,30 @@
+// Shared protocol for Origami, Enhanced Glance and Enhanced Feed: the Enhanced Glance launcher API
+// AIDL and wire constants. No dependencies, on purpose.
+//
+// The plugin is applied without a version: AGP comes from the including build's root (the apps
+// all use AGP 9.x with built-in Kotlin), or from this repo's root build.gradle when built alone.
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace = "dev.dawnofwar911.core.protocol"
+    // Same as Origami's allprojects block (oldest toolchain of the three apps wins).
+    buildToolsVersion = "37.0.0"
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+    defaultConfig {
+        minSdk = 26
+    }
+    buildFeatures {
+        aidl = true
+        buildConfig = false
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+}

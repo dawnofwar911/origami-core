@@ -1,0 +1,20 @@
+// Standalone build of origami-core (its own CI). Apps include :core-protocol from the submodule
+// in their own settings.gradle instead; see README.md.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "origami-core"
+include ':core-protocol'

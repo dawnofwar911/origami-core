@@ -1,0 +1,648 @@
+{
+  "fixture": "feed_ranker",
+  "version": 1,
+  "about": "FeedRanker.rank (with StoryClusterer): stories in, cards out. publishedAt and now are epoch millis; weights keys are FeedStore keys ('t:'+topic lowercase, 's:'+sourceId, 'p:'+publisher lowercase), missing = 1.0. Each expected card is its lead story id then the other story ids in order. 'expect' is what Origami returns today.",
+  "cases": [
+    {
+      "name": "mixed feed: clustering, dedupe, age limit, hidden, topic runs, entity cap",
+      "now": 1767008400000,
+      "weights": {
+        "t:formula 1": 1.5,
+        "p:sky sports": 0.8
+      },
+      "hidden": [
+        "tech-hidden"
+      ],
+      "items": [
+        {
+          "id": "f1-bbc",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Norris wins Abu Dhabi Grand Prix to clinch first world title",
+          "link": "https://example.com/f1-bbc",
+          "publisher": "BBC Sport",
+          "publishedAt": 1767001200000,
+          "imageUrl": "https://example.com/img/f1-bbc.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-sky",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Lando Norris crowned world champion after Abu Dhabi Grand Prix win",
+          "link": "https://example.com/f1-sky",
+          "publisher": "Sky Sports",
+          "publishedAt": 1767003000000,
+          "imageUrl": null,
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-guardian",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Norris clinches world title in Abu Dhabi as Verstappen finishes second",
+          "link": "https://example.com/f1-guardian",
+          "publisher": "The Guardian",
+          "publishedAt": 1766997600000,
+          "imageUrl": "https://example.com/img/f1-guardian.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-sky-dup",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Lando Norris crowned world champion after Abu Dhabi Grand Prix win",
+          "link": "https://example.com/f1-sky-dup",
+          "publisher": "Sky Sports",
+          "publishedAt": 1767003360000,
+          "imageUrl": null,
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-old",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Pre-season testing dates confirmed for Bahrain",
+          "link": "https://example.com/f1-old",
+          "publisher": "Autosport",
+          "publishedAt": 1766576400000,
+          "imageUrl": "https://example.com/img/f1-old.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-1",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "Tottenham sign Brazilian winger in January deal",
+          "link": "https://example.com/spurs-1",
+          "publisher": "BBC Sport",
+          "publishedAt": 1767004800000,
+          "imageUrl": "https://example.com/img/spurs-1.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-2",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "Postecoglou praises Maddison after win at Brentford",
+          "link": "https://example.com/spurs-2",
+          "publisher": "Football London",
+          "publishedAt": 1766994000000,
+          "imageUrl": "https://example.com/img/spurs-2.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-3",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "Spurs women reach League Cup semi-final",
+          "link": "https://example.com/spurs-3",
+          "publisher": "Sky Sports",
+          "publishedAt": 1766990400000,
+          "imageUrl": "https://example.com/img/spurs-3.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-4",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "New stadium concert dates announced for summer",
+          "link": "https://example.com/spurs-4",
+          "publisher": "Evening Standard",
+          "publishedAt": 1766986800000,
+          "imageUrl": "https://example.com/img/spurs-4.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "cuba-1",
+          "sourceId": "rss:https://feeds.bbci.co.uk/news/world/rss.xml",
+          "topic": "World",
+          "title": "Cuba hit by nationwide power cut",
+          "link": "https://example.com/cuba-1",
+          "publisher": "BBC News",
+          "publishedAt": 1767001200000,
+          "imageUrl": "https://example.com/img/cuba-1.jpg",
+          "fromGoogleNews": false,
+          "summary": "Millions of people in Cuba are without electricity after the grid failed."
+        },
+        {
+          "id": "cuba-2",
+          "sourceId": "rss:https://feeds.bbci.co.uk/news/world/rss.xml",
+          "topic": "World",
+          "title": "Cuba hurricane season leaves farms damaged",
+          "link": "https://example.com/cuba-2",
+          "publisher": "BBC News",
+          "publishedAt": 1766983200000,
+          "imageUrl": "https://example.com/img/cuba-2.jpg",
+          "fromGoogleNews": false,
+          "summary": "Farmers in western Cuba count the cost of the storms."
+        },
+        {
+          "id": "cuba-3",
+          "sourceId": "rss:https://feeds.bbci.co.uk/news/world/rss.xml",
+          "topic": "World",
+          "title": "Cuba tourism numbers fall again",
+          "link": "https://example.com/cuba-3",
+          "publisher": "BBC News",
+          "publishedAt": 1766976000000,
+          "imageUrl": "https://example.com/img/cuba-3.jpg",
+          "fromGoogleNews": false,
+          "summary": "Fewer visitors are travelling to Cuba this winter."
+        },
+        {
+          "id": "tech-1",
+          "sourceId": "rss:https://example.com/tech.xml",
+          "topic": "Technology",
+          "title": "Samsung unveils new foldable at winter event",
+          "link": "https://example.com/tech-1",
+          "publisher": "The Verge",
+          "publishedAt": 1766997600000,
+          "imageUrl": null,
+          "fromGoogleNews": false,
+          "publisherSite": "https://www.theverge.com"
+        },
+        {
+          "id": "tech-hidden",
+          "sourceId": "rss:https://example.com/tech.xml",
+          "topic": "Technology",
+          "title": "Hidden story about a smartwatch",
+          "link": "https://example.com/tech-hidden",
+          "publisher": "The Verge",
+          "publishedAt": 1767001200000,
+          "imageUrl": "https://example.com/img/tech-hidden.jpg",
+          "fromGoogleNews": false
+        },
+        {
+          "id": "f1-sky",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Duplicate id is kept once",
+          "link": "https://example.com/f1-sky",
+          "publisher": "Sky Sports",
+          "publishedAt": 1767003000000,
+          "imageUrl": null,
+          "fromGoogleNews": true
+        }
+      ],
+      "expect": [
+        [
+          "f1-bbc",
+          "f1-guardian",
+          "f1-sky-dup"
+        ],
+        [
+          "spurs-1"
+        ],
+        [
+          "cuba-1"
+        ],
+        [
+          "spurs-2"
+        ],
+        [
+          "spurs-4"
+        ],
+        [
+          "tech-1"
+        ],
+        [
+          "cuba-2"
+        ],
+        [
+          "spurs-3"
+        ],
+        [
+          "cuba-3"
+        ]
+      ]
+    },
+    {
+      "name": "no weights, nothing hidden",
+      "now": 1767008400000,
+      "weights": {},
+      "hidden": [],
+      "items": [
+        {
+          "id": "f1-bbc",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Norris wins Abu Dhabi Grand Prix to clinch first world title",
+          "link": "https://example.com/f1-bbc",
+          "publisher": "BBC Sport",
+          "publishedAt": 1767001200000,
+          "imageUrl": "https://example.com/img/f1-bbc.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-sky",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Lando Norris crowned world champion after Abu Dhabi Grand Prix win",
+          "link": "https://example.com/f1-sky",
+          "publisher": "Sky Sports",
+          "publishedAt": 1767003000000,
+          "imageUrl": null,
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-guardian",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Norris clinches world title in Abu Dhabi as Verstappen finishes second",
+          "link": "https://example.com/f1-guardian",
+          "publisher": "The Guardian",
+          "publishedAt": 1766997600000,
+          "imageUrl": "https://example.com/img/f1-guardian.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-sky-dup",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Lando Norris crowned world champion after Abu Dhabi Grand Prix win",
+          "link": "https://example.com/f1-sky-dup",
+          "publisher": "Sky Sports",
+          "publishedAt": 1767003360000,
+          "imageUrl": null,
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-old",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Pre-season testing dates confirmed for Bahrain",
+          "link": "https://example.com/f1-old",
+          "publisher": "Autosport",
+          "publishedAt": 1766576400000,
+          "imageUrl": "https://example.com/img/f1-old.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-1",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "Tottenham sign Brazilian winger in January deal",
+          "link": "https://example.com/spurs-1",
+          "publisher": "BBC Sport",
+          "publishedAt": 1767004800000,
+          "imageUrl": "https://example.com/img/spurs-1.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-2",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "Postecoglou praises Maddison after win at Brentford",
+          "link": "https://example.com/spurs-2",
+          "publisher": "Football London",
+          "publishedAt": 1766994000000,
+          "imageUrl": "https://example.com/img/spurs-2.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-3",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "Spurs women reach League Cup semi-final",
+          "link": "https://example.com/spurs-3",
+          "publisher": "Sky Sports",
+          "publishedAt": 1766990400000,
+          "imageUrl": "https://example.com/img/spurs-3.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-4",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "New stadium concert dates announced for summer",
+          "link": "https://example.com/spurs-4",
+          "publisher": "Evening Standard",
+          "publishedAt": 1766986800000,
+          "imageUrl": "https://example.com/img/spurs-4.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "cuba-1",
+          "sourceId": "rss:https://feeds.bbci.co.uk/news/world/rss.xml",
+          "topic": "World",
+          "title": "Cuba hit by nationwide power cut",
+          "link": "https://example.com/cuba-1",
+          "publisher": "BBC News",
+          "publishedAt": 1767001200000,
+          "imageUrl": "https://example.com/img/cuba-1.jpg",
+          "fromGoogleNews": false,
+          "summary": "Millions of people in Cuba are without electricity after the grid failed."
+        },
+        {
+          "id": "cuba-2",
+          "sourceId": "rss:https://feeds.bbci.co.uk/news/world/rss.xml",
+          "topic": "World",
+          "title": "Cuba hurricane season leaves farms damaged",
+          "link": "https://example.com/cuba-2",
+          "publisher": "BBC News",
+          "publishedAt": 1766983200000,
+          "imageUrl": "https://example.com/img/cuba-2.jpg",
+          "fromGoogleNews": false,
+          "summary": "Farmers in western Cuba count the cost of the storms."
+        },
+        {
+          "id": "cuba-3",
+          "sourceId": "rss:https://feeds.bbci.co.uk/news/world/rss.xml",
+          "topic": "World",
+          "title": "Cuba tourism numbers fall again",
+          "link": "https://example.com/cuba-3",
+          "publisher": "BBC News",
+          "publishedAt": 1766976000000,
+          "imageUrl": "https://example.com/img/cuba-3.jpg",
+          "fromGoogleNews": false,
+          "summary": "Fewer visitors are travelling to Cuba this winter."
+        },
+        {
+          "id": "tech-1",
+          "sourceId": "rss:https://example.com/tech.xml",
+          "topic": "Technology",
+          "title": "Samsung unveils new foldable at winter event",
+          "link": "https://example.com/tech-1",
+          "publisher": "The Verge",
+          "publishedAt": 1766997600000,
+          "imageUrl": null,
+          "fromGoogleNews": false,
+          "publisherSite": "https://www.theverge.com"
+        },
+        {
+          "id": "tech-hidden",
+          "sourceId": "rss:https://example.com/tech.xml",
+          "topic": "Technology",
+          "title": "Hidden story about a smartwatch",
+          "link": "https://example.com/tech-hidden",
+          "publisher": "The Verge",
+          "publishedAt": 1767001200000,
+          "imageUrl": "https://example.com/img/tech-hidden.jpg",
+          "fromGoogleNews": false
+        },
+        {
+          "id": "f1-sky",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Duplicate id is kept once",
+          "link": "https://example.com/f1-sky",
+          "publisher": "Sky Sports",
+          "publishedAt": 1767003000000,
+          "imageUrl": null,
+          "fromGoogleNews": true
+        }
+      ],
+      "expect": [
+        [
+          "f1-bbc",
+          "f1-sky-dup",
+          "f1-guardian"
+        ],
+        [
+          "spurs-1"
+        ],
+        [
+          "cuba-1"
+        ],
+        [
+          "tech-hidden"
+        ],
+        [
+          "spurs-2"
+        ],
+        [
+          "spurs-3"
+        ],
+        [
+          "tech-1"
+        ],
+        [
+          "spurs-4"
+        ],
+        [
+          "cuba-2"
+        ],
+        [
+          "cuba-3"
+        ]
+      ]
+    },
+    {
+      "name": "hiding most of a card hides it",
+      "now": 1767008400000,
+      "weights": {},
+      "hidden": [
+        "f1-bbc",
+        "f1-guardian"
+      ],
+      "items": [
+        {
+          "id": "f1-bbc",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Norris wins Abu Dhabi Grand Prix to clinch first world title",
+          "link": "https://example.com/f1-bbc",
+          "publisher": "BBC Sport",
+          "publishedAt": 1767001200000,
+          "imageUrl": "https://example.com/img/f1-bbc.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-sky",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Lando Norris crowned world champion after Abu Dhabi Grand Prix win",
+          "link": "https://example.com/f1-sky",
+          "publisher": "Sky Sports",
+          "publishedAt": 1767003000000,
+          "imageUrl": null,
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-guardian",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Norris clinches world title in Abu Dhabi as Verstappen finishes second",
+          "link": "https://example.com/f1-guardian",
+          "publisher": "The Guardian",
+          "publishedAt": 1766997600000,
+          "imageUrl": "https://example.com/img/f1-guardian.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-sky-dup",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Lando Norris crowned world champion after Abu Dhabi Grand Prix win",
+          "link": "https://example.com/f1-sky-dup",
+          "publisher": "Sky Sports",
+          "publishedAt": 1767003360000,
+          "imageUrl": null,
+          "fromGoogleNews": true
+        },
+        {
+          "id": "f1-old",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Pre-season testing dates confirmed for Bahrain",
+          "link": "https://example.com/f1-old",
+          "publisher": "Autosport",
+          "publishedAt": 1766576400000,
+          "imageUrl": "https://example.com/img/f1-old.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-1",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "Tottenham sign Brazilian winger in January deal",
+          "link": "https://example.com/spurs-1",
+          "publisher": "BBC Sport",
+          "publishedAt": 1767004800000,
+          "imageUrl": "https://example.com/img/spurs-1.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-2",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "Postecoglou praises Maddison after win at Brentford",
+          "link": "https://example.com/spurs-2",
+          "publisher": "Football London",
+          "publishedAt": 1766994000000,
+          "imageUrl": "https://example.com/img/spurs-2.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-3",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "Spurs women reach League Cup semi-final",
+          "link": "https://example.com/spurs-3",
+          "publisher": "Sky Sports",
+          "publishedAt": 1766990400000,
+          "imageUrl": "https://example.com/img/spurs-3.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "spurs-4",
+          "sourceId": "gnews:tottenham hotspur",
+          "topic": "Tottenham Hotspur",
+          "title": "New stadium concert dates announced for summer",
+          "link": "https://example.com/spurs-4",
+          "publisher": "Evening Standard",
+          "publishedAt": 1766986800000,
+          "imageUrl": "https://example.com/img/spurs-4.jpg",
+          "fromGoogleNews": true
+        },
+        {
+          "id": "cuba-1",
+          "sourceId": "rss:https://feeds.bbci.co.uk/news/world/rss.xml",
+          "topic": "World",
+          "title": "Cuba hit by nationwide power cut",
+          "link": "https://example.com/cuba-1",
+          "publisher": "BBC News",
+          "publishedAt": 1767001200000,
+          "imageUrl": "https://example.com/img/cuba-1.jpg",
+          "fromGoogleNews": false,
+          "summary": "Millions of people in Cuba are without electricity after the grid failed."
+        },
+        {
+          "id": "cuba-2",
+          "sourceId": "rss:https://feeds.bbci.co.uk/news/world/rss.xml",
+          "topic": "World",
+          "title": "Cuba hurricane season leaves farms damaged",
+          "link": "https://example.com/cuba-2",
+          "publisher": "BBC News",
+          "publishedAt": 1766983200000,
+          "imageUrl": "https://example.com/img/cuba-2.jpg",
+          "fromGoogleNews": false,
+          "summary": "Farmers in western Cuba count the cost of the storms."
+        },
+        {
+          "id": "cuba-3",
+          "sourceId": "rss:https://feeds.bbci.co.uk/news/world/rss.xml",
+          "topic": "World",
+          "title": "Cuba tourism numbers fall again",
+          "link": "https://example.com/cuba-3",
+          "publisher": "BBC News",
+          "publishedAt": 1766976000000,
+          "imageUrl": "https://example.com/img/cuba-3.jpg",
+          "fromGoogleNews": false,
+          "summary": "Fewer visitors are travelling to Cuba this winter."
+        },
+        {
+          "id": "tech-1",
+          "sourceId": "rss:https://example.com/tech.xml",
+          "topic": "Technology",
+          "title": "Samsung unveils new foldable at winter event",
+          "link": "https://example.com/tech-1",
+          "publisher": "The Verge",
+          "publishedAt": 1766997600000,
+          "imageUrl": null,
+          "fromGoogleNews": false,
+          "publisherSite": "https://www.theverge.com"
+        },
+        {
+          "id": "tech-hidden",
+          "sourceId": "rss:https://example.com/tech.xml",
+          "topic": "Technology",
+          "title": "Hidden story about a smartwatch",
+          "link": "https://example.com/tech-hidden",
+          "publisher": "The Verge",
+          "publishedAt": 1767001200000,
+          "imageUrl": "https://example.com/img/tech-hidden.jpg",
+          "fromGoogleNews": false
+        },
+        {
+          "id": "f1-sky",
+          "sourceId": "gnews:formula 1",
+          "topic": "Formula 1",
+          "title": "Duplicate id is kept once",
+          "link": "https://example.com/f1-sky",
+          "publisher": "Sky Sports",
+          "publishedAt": 1767003000000,
+          "imageUrl": null,
+          "fromGoogleNews": true
+        }
+      ],
+      "expect": [
+        [
+          "spurs-1"
+        ],
+        [
+          "cuba-1"
+        ],
+        [
+          "tech-hidden"
+        ],
+        [
+          "spurs-2"
+        ],
+        [
+          "spurs-3"
+        ],
+        [
+          "tech-1"
+        ],
+        [
+          "spurs-4"
+        ],
+        [
+          "cuba-2"
+        ],
+        [
+          "cuba-3"
+        ]
+      ]
+    },
+    {
+      "name": "empty",
+      "now": 1767008400000,
+      "weights": {},
+      "hidden": [],
+      "items": [],
+      "expect": []
+    }
+  ]
+}
