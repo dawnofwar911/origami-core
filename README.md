@@ -7,7 +7,7 @@ kept in one place so the three apps can't drift apart.
 
 | Path | What |
 |---|---|
-| `core-protocol/` | Android library `dev.dawnofwar911.core.protocol`, no dependencies. The Enhanced Glance launcher API AIDL (`dev.dawnofwar911.enhancedglance.api.IGlanceProvider` / `IGlanceListener`, launcher API v1) and the wire constants: `GlassKeys` (`dev.dawnofwar911.glass.*`), `LauncherApi`, `GlancePost` (GLANCE_POST / GLANCE_REMOVE), `Packages`, `SigningPins`. |
+| `core-protocol/` | Android library `dev.dawnofwar911.core.protocol`, no dependencies. The Enhanced Glance launcher API AIDL (`dev.dawnofwar911.enhancedglance.api.IGlanceProvider` / `IGlanceListener`, launcher API v1) and the wire constants: `GlassKeys` (`dev.dawnofwar911.glass.*`), `LauncherApi`, `GlancePost` (GLANCE_POST / GLANCE_REMOVE), `GlanceBundles` (action Bundle keys: `titleFormat`, `countdownEndsAt`, `emphasis`), `Packages`, `SigningPins`. |
 
 Glance and feed logic lives in the Enhanced Glance and Enhanced Feed apps; this repo holds only the shared wire contract.
 
