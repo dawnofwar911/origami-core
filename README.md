@@ -33,7 +33,7 @@ Lowest L* 4, Bright L* 24; light theme as in that file). Each app implements thi
 
 ```sh
 git submodule add https://github.com/dawnofwar911/origami-core.git core
-git -C core checkout v0.2.0
+git -C core checkout v0.2.1
 git add .gitmodules core
 ```
 
