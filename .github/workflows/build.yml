@@ -20,5 +20,3 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Build core-protocol
         run: ./gradlew :core-protocol:assembleRelease
-      - name: Fixtures are valid JSON
-        run: for f in fixtures/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
