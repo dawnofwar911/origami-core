@@ -7,9 +7,18 @@ kept in one place so the three apps can't drift apart.
 
 | Path | What |
 |---|---|
-| `core-protocol/` | Android library `dev.dawnofwar911.core.protocol`, no dependencies. The Enhanced Glance launcher API AIDL (`dev.dawnofwar911.enhancedglance.api.IGlanceProvider` / `IGlanceListener`, launcher API v1) and the wire constants: `GlassKeys` (`dev.dawnofwar911.glass.*`), `LauncherApi`, `GlancePost` (GLANCE_POST / GLANCE_REMOVE), `GlanceBundles` (action Bundle keys: `titleFormat`, `countdownEndsAt`, `emphasis`), `Packages`, `SigningPins`. |
+| `core-protocol/` | Android library `dev.dawnofwar911.core.protocol`, no dependencies. The Enhanced Glance launcher API AIDL (`dev.dawnofwar911.enhancedglance.api.IGlanceProvider` / `IGlanceListener`, launcher API v1) and the wire constants: `GlassKeys` (`dev.dawnofwar911.glass.*`), `LauncherApi`, `GlancePost` (GLANCE_POST / GLANCE_REMOVE), `GlanceBundles` (action Bundle keys: `titleFormat`, `countdownEndsAt`, `emphasis`), `LauncherColors` (opt-in "Use launcher's colours" contract: provider authority, `getScheme` call, payload keys, change broadcast), `Packages`, `SigningPins`. |
 
 Glance and feed logic lives in the Enhanced Glance and Enhanced Feed apps; this repo holds only the shared wire contract.
+
+## Colours (all three apps)
+
+Default everywhere is **System**: the system tonal palettes `android:color/system_{accent1,accent2,accent3,neutral1,neutral2}_{0,10,50,100..1000}`,
+read through the Context the UI is drawn in (the Activity / window, re-read on every Configuration change, never cached from the
+application context), mapped to Material roles with Lawnchair's `toComposeColorScheme` (tone t = shade 1000-10t; primary 80/20/30/90,
+background = surface = neutral tone 40 re-lit to CIELAB L* 6, surfaceContainer L* 12, High 17, Highest 22, Low = neutralVariant 10,
+Lowest L* 4, Bright L* 24; light theme as in that file). Each app implements this itself; the result must be identical.
+`LauncherColors` is only for the apps' opt-in "Use launcher's colours" option.
 
 ## Rules
 
@@ -24,7 +33,7 @@ Glance and feed logic lives in the Enhanced Glance and Enhanced Feed apps; this 
 
 ```sh
 git submodule add https://github.com/dawnofwar911/origami-core.git core
-git -C core checkout v0.1.2
+git -C core checkout v0.2.0
 git add .gitmodules core
 ```
 
