@@ -24,7 +24,7 @@ Glance and feed logic lives in the Enhanced Glance and Enhanced Feed apps; this 
 
 ```sh
 git submodule add https://github.com/dawnofwar911/origami-core.git core
-git -C core checkout v0.1.0
+git -C core checkout v0.1.2
 git add .gitmodules core
 ```
 
