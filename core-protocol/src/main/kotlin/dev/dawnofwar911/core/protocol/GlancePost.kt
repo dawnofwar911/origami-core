@@ -17,9 +17,10 @@
 package dev.dawnofwar911.core.protocol
 
 /**
- * Origami's open At a Glance cards broadcast (GLANCE_POST / GLANCE_REMOVE). Sent to the launcher
- * either holding "<launcher applicationId>" + [PERMISSION_SUFFIX], or carrying the user's key on
- * the open-post receiver when "Allow apps to post" is on.
+ * The open At a Glance cards broadcast (GLANCE_POST / GLANCE_REMOVE). Received only by Enhanced
+ * Glance (Origami no longer receives or relays it): senders hold the POST_GLANCE permission, are a
+ * trusted package, or carry Enhanced Glance's own key. These are the legacy action names, which
+ * Enhanced Glance still accepts alongside its own.
  */
 object GlancePost {
     const val ACTION_POST = "dev.dawnofwar911.foldlauncher.action.GLANCE_POST"
