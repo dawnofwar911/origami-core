@@ -25,9 +25,12 @@ package dev.dawnofwar911.core.protocol
  * policy, not part of this file.
  */
 object SigningPins {
-    /** Origami's release key (origami-release.p12, v3 signer). */
+    /**
+     * Origami's release key (origami-release-2, v3 signer since Dec 2026; kept only in CI secrets).
+     * Its lineage is fold-ci -> origami-release (71:16:A6:5A…0F:FF, retired) -> origami-release-2.
+     */
     const val ORIGAMI_CERT_SHA256 =
-        "71:16:A6:5A:30:DD:2C:CF:3C:D3:69:6C:65:73:F3:73:C7:A5:B5:FF:46:4D:81:6F:58:47:68:92:A6:DE:0F:FF"
+        "56:D4:D1:B3:33:6F:2C:F5:DB:43:7A:ED:DD:35:6D:E0:35:F0:2C:1C:1C:27:84:A7:4E:EF:6F:37:85:0E:B4:97"
 
     /** Origami's retired public CI key (fold-ci.p12), first entry of its rotation lineage. */
     const val ORIGAMI_LEGACY_CERT_SHA256 =
