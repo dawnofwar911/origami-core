@@ -1,0 +1,317 @@
+{
+  "description": "Layout C (Dashboard). 300 dp tall: hero + 4 tiles with the full room. Only 236 dp tall (2 rows): drawn as Card + tiles with 3 tiles and the compact room.",
+  "space": {
+    "version": 1,
+    "host": "dev.dawnofwar911.foldlauncher",
+    "hosting": true,
+    "wideAllowed": true,
+    "spaceGeneration": 3,
+    "surfaces": [
+      {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 828.0,
+        "heightDp": 300.0,
+        "rows": 3,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      },
+      {
+        "surface": "cover",
+        "active": false,
+        "widthDp": 380.0,
+        "heightDp": 96.0,
+        "rows": 1,
+        "columns": 4,
+        "cellWidthDp": 95.0,
+        "cellHeightDp": 96.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "folded",
+        "displayId": 1
+      }
+    ]
+  },
+  "feed": {
+    "version": 2,
+    "generation": 41,
+    "targets": [
+      {
+        "id": "f1",
+        "rank": 0,
+        "score": 1.0,
+        "featureType": "FEATURE_SPORTS",
+        "headerAction": {
+          "id": "header",
+          "title": "Abu Dhabi GP · Lap 34/58",
+          "subtitle": "NOR +1.2 PIA"
+        },
+        "wide": {
+          "panel": "f1_standings",
+          "detail": {
+            "type": "rows",
+            "caption": "Drivers' championship",
+            "rows": [
+              {
+                "title": "NOR",
+                "lead": "1",
+                "trailing": "400",
+                "accent": true
+              },
+              {
+                "title": "PIA",
+                "lead": "2",
+                "trailing": "377",
+                "accent": false
+              },
+              {
+                "title": "VER",
+                "lead": "3",
+                "trailing": "354",
+                "accent": false
+              },
+              {
+                "title": "RUS",
+                "lead": "4",
+                "trailing": "331",
+                "accent": false
+              },
+              {
+                "title": "LEC",
+                "lead": "5",
+                "trailing": "308",
+                "accent": false
+              },
+              {
+                "title": "HAM",
+                "lead": "6",
+                "trailing": "285",
+                "accent": false
+              },
+              {
+                "title": "ANT",
+                "lead": "7",
+                "trailing": "262",
+                "accent": false
+              },
+              {
+                "title": "ALB",
+                "lead": "8",
+                "trailing": "239",
+                "accent": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "football",
+        "rank": 1,
+        "score": 0.99,
+        "featureType": "FEATURE_SPORTS",
+        "headerAction": {
+          "id": "header",
+          "title": "Newcastle 2–1 Villa",
+          "subtitle": "67' · Isak 54'"
+        },
+        "wide": {
+          "panel": "football_live",
+          "detail": {
+            "type": "stats",
+            "stats": [
+              {
+                "label": "Newcastle",
+                "value": "2"
+              },
+              {
+                "label": "67'",
+                "value": "–"
+              },
+              {
+                "label": "Aston Villa",
+                "value": "1"
+              }
+            ],
+            "chips": [
+              "Gordon 12'",
+              "Isak 54'",
+              "Watkins 31'"
+            ]
+          }
+        }
+      },
+      {
+        "id": "date",
+        "rank": 2,
+        "score": 0.98,
+        "featureType": "FEATURE_WEATHER",
+        "headerAction": {
+          "id": "header",
+          "title": "",
+          "subtitle": "7°C"
+        }
+      },
+      {
+        "id": "calendar",
+        "rank": 3,
+        "score": 0.97,
+        "featureType": "FEATURE_CALENDAR",
+        "headerAction": {
+          "id": "header",
+          "title": "Design review",
+          "subtitle": "In 12 min"
+        }
+      },
+      {
+        "id": "music",
+        "rank": 4,
+        "score": 0.96,
+        "featureType": "FEATURE_MEDIA",
+        "headerAction": {
+          "id": "header",
+          "title": "Midnight City",
+          "subtitle": "M83 · Spotify"
+        }
+      },
+      {
+        "id": "tasks",
+        "rank": 5,
+        "score": 0.95,
+        "featureType": "FEATURE_REMINDER",
+        "headerAction": {
+          "id": "header",
+          "title": "2 tasks due today"
+        },
+        "wide": {
+          "panel": "tasks",
+          "detail": {
+            "type": "rows",
+            "rows": [
+              {
+                "title": "Task 1",
+                "lead": "09:00",
+                "check": true
+              },
+              {
+                "title": "Task 2",
+                "lead": "10:00",
+                "check": true
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "wide": {
+      "version": 1,
+      "spaceGeneration": 3,
+      "layouts": [
+        {
+          "surface": "inner",
+          "layout": "dashboard",
+          "forWidthDp": 828.0,
+          "forHeightDp": 300.0,
+          "tileCount": 4,
+          "tileMode": "next",
+          "heroShare": 0.625
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "tall enough",
+      "settingOn": true,
+      "providerVersion": 2,
+      "expect": {
+        "kind": "dashboard",
+        "tileCount": 4,
+        "heroShare": 0.625,
+        "sizeMismatch": false,
+        "tiles": {
+          "f1": [
+            "football",
+            "date",
+            "calendar",
+            "music"
+          ],
+          "tasks": [
+            "f1",
+            "football",
+            "date",
+            "calendar"
+          ]
+        },
+        "panels": {
+          "f1": {
+            "type": "rows",
+            "count": 5
+          },
+          "football": {
+            "type": "stats",
+            "count": 3,
+            "chips": 3
+          },
+          "tasks": {
+            "type": "rows",
+            "count": 2
+          },
+          "date": {
+            "type": "none"
+          },
+          "calendar": {
+            "type": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "two rows only (236 dp)",
+      "settingOn": true,
+      "providerVersion": 2,
+      "space": {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 828.0,
+        "heightDp": 236.0,
+        "rows": 2,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      },
+      "expect": {
+        "kind": "tiles",
+        "tileCount": 3,
+        "heroShare": 0.6,
+        "sizeMismatch": true,
+        "tiles": {
+          "f1": [
+            "football",
+            "date",
+            "calendar"
+          ]
+        },
+        "panels": {
+          "f1": {
+            "type": "rows",
+            "count": 4
+          },
+          "football": {
+            "type": "stats",
+            "count": 3,
+            "chips": 2
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "description": "Layout B (Card + tiles) on the unfolded inner screen, tiles = the next cards. Five panel types, capped to the compact room the app sent.",
+  "space": {
+    "version": 1,
+    "host": "dev.dawnofwar911.foldlauncher",
+    "hosting": true,
+    "wideAllowed": true,
+    "spaceGeneration": 7,
+    "surfaces": [
+      {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 828.0,
+        "heightDp": 236.0,
+        "rows": 2,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      },
+      {
+        "surface": "cover",
+        "active": false,
+        "widthDp": 380.0,
+        "heightDp": 96.0,
+        "rows": 1,
+        "columns": 4,
+        "cellWidthDp": 95.0,
+        "cellHeightDp": 96.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "folded",
+        "displayId": 1
+      }
+    ]
+  },
+  "feed": {
+    "version": 2,
+    "generation": 41,
+    "targets": [
+      {
+        "id": "calendar",
+        "rank": 0,
+        "score": 1.0,
+        "featureType": "FEATURE_CALENDAR",
+        "headerAction": {
+          "id": "header",
+          "title": "Design review",
+          "subtitle": "In 12 min · Room 3"
+        },
+        "wide": {
+          "panel": "agenda",
+          "detail": {
+            "type": "rows",
+            "caption": "Rest of today",
+            "rows": [
+              {
+                "title": "Lunch with Sam",
+                "sub": "The Old Bell",
+                "lead": "12:30",
+                "stripe": -16738680,
+                "accent": true
+              },
+              {
+                "title": "1:1",
+                "sub": "Video call",
+                "lead": "15:00",
+                "stripe": -16738680
+              },
+              {
+                "title": "School pick-up",
+                "sub": "Wendover",
+                "lead": "17:30",
+                "stripe": -1499549
+              },
+              {
+                "title": "Gym",
+                "sub": "Aylesbury",
+                "lead": "19:00",
+                "stripe": -1499549
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "weather",
+        "rank": 1,
+        "score": 0.99,
+        "featureType": "FEATURE_WEATHER",
+        "headerAction": {
+          "id": "header",
+          "title": "",
+          "subtitle": "7°C · Partly cloudy"
+        },
+        "wide": {
+          "panel": "hourly",
+          "tileTitle": "Tue 12 Jan",
+          "tileSubtitle": "7°C · Partly cloudy",
+          "pinned": true,
+          "detail": {
+            "type": "hourly",
+            "hours": [
+              {
+                "label": "Now",
+                "iconName": "partly_cloudy",
+                "temp": "7°",
+                "extra": "10%",
+                "now": true
+              },
+              {
+                "label": "10:00",
+                "iconName": "partly_cloudy",
+                "temp": "8°",
+                "extra": "10%",
+                "now": false
+              },
+              {
+                "label": "11:00",
+                "iconName": "partly_cloudy",
+                "temp": "9°",
+                "extra": "10%",
+                "now": false
+              },
+              {
+                "label": "12:00",
+                "iconName": "partly_cloudy",
+                "temp": "7°",
+                "extra": "10%",
+                "now": false
+              },
+              {
+                "label": "13:00",
+                "iconName": "partly_cloudy",
+                "temp": "8°",
+                "extra": "10%",
+                "now": false
+              },
+              {
+                "label": "14:00",
+                "iconName": "partly_cloudy",
+                "temp": "9°",
+                "extra": "10%",
+                "now": false
+              },
+              {
+                "label": "15:00",
+                "iconName": "partly_cloudy",
+                "temp": "7°",
+                "extra": "10%",
+                "now": false
+              },
+              {
+                "label": "16:00",
+                "iconName": "partly_cloudy",
+                "temp": "8°",
+                "extra": "10%",
+                "now": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "energy",
+        "rank": 2,
+        "score": 0.98,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "Cheap 02:00–04:00",
+          "subtitle": "Agile · now 21.4p"
+        },
+        "wide": {
+          "panel": "energy_prices",
+          "detail": {
+            "type": "chart",
+            "caption": "Agile today",
+            "chart": {
+              "kind": "level_bars",
+              "values": [
+                12.0,
+                13.7,
+                15.4,
+                17.1,
+                12.8,
+                14.5,
+                16.2,
+                17.9,
+                25.6,
+                27.3,
+                29.0,
+                30.7,
+                12.0,
+                13.7,
+                15.4,
+                17.1,
+                18.8,
+                20.5,
+                22.2,
+                23.9,
+                25.6,
+                27.3,
+                29.0,
+                30.7,
+                12.0,
+                13.7,
+                15.4,
+                17.1,
+                18.8,
+                20.5,
+                22.2,
+                23.9,
+                25.6,
+                27.3,
+                29.0,
+                30.7,
+                12.0,
+                13.7,
+                15.4,
+                17.1,
+                18.8,
+                20.5,
+                22.2,
+                23.9,
+                25.6,
+                27.3,
+                29.0,
+                30.7
+              ],
+              "labelIndices": [
+                0,
+                12,
+                24,
+                36
+              ],
+              "labelTexts": [
+                "00:00",
+                "06:00",
+                "12:00",
+                "18:00"
+              ],
+              "highlightFrom": 4,
+              "highlightTo": 7,
+              "marker": 1,
+              "low": 10.0,
+              "high": 30.0,
+              "min": 0.0
+            },
+            "stats": [
+              {
+                "label": "Now",
+                "value": "21.4p"
+              },
+              {
+                "label": "Cheapest",
+                "value": "02:00–04:00",
+                "accent": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "parcel",
+        "rank": 3,
+        "score": 0.97,
+        "featureType": "FEATURE_PACKAGE_TRACKING",
+        "headerAction": {
+          "id": "header",
+          "title": "Parcel arriving today",
+          "subtitle": "DPD · 12:40–13:40"
+        },
+        "wide": {
+          "panel": "parcel",
+          "detail": {
+            "type": "steps",
+            "steps": [
+              "Ordered",
+              "Shipped",
+              "Out for delivery",
+              "Delivered"
+            ],
+            "current": 2,
+            "caption": "DPD · 12:40–13:40"
+          }
+        }
+      },
+      {
+        "id": "timer",
+        "rank": 4,
+        "score": 0.96,
+        "featureType": "FEATURE_TIMER",
+        "headerAction": {
+          "id": "header",
+          "title": "Timer · 4:32 left"
+        },
+        "wide": {
+          "panel": "timers",
+          "detail": {
+            "type": "rows",
+            "rows": [
+              {
+                "title": "Pasta",
+                "trailing": "4:32",
+                "endsAt": 1767100000000,
+                "accent": true
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "wide": {
+      "version": 1,
+      "spaceGeneration": 7,
+      "layouts": [
+        {
+          "surface": "inner",
+          "layout": "tiles",
+          "forWidthDp": 828.0,
+          "forHeightDp": 236.0,
+          "tileCount": 3,
+          "tileMode": "next",
+          "heroShare": 0.6,
+          "room": {
+            "rows": 4,
+            "stats": 3,
+            "hours": 4,
+            "chips": 2,
+            "bars": 24,
+            "chartStats": 0
+          }
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "inner, setting on",
+      "settingOn": true,
+      "providerVersion": 2,
+      "expect": {
+        "kind": "tiles",
+        "tileCount": 3,
+        "heroShare": 0.6,
+        "sizeMismatch": false,
+        "tiles": {
+          "calendar": [
+            "weather",
+            "energy",
+            "parcel"
+          ],
+          "weather": [
+            "energy",
+            "parcel",
+            "timer"
+          ],
+          "timer": [
+            "calendar",
+            "weather",
+            "energy"
+          ]
+        },
+        "panels": {
+          "calendar": {
+            "type": "rows",
+            "count": 3
+          },
+          "weather": {
+            "type": "hourly",
+            "count": 4
+          },
+          "energy": {
+            "type": "chart",
+            "count": 24,
+            "labels": 2,
+            "stats": 0,
+            "highlight": [
+              4,
+              7
+            ],
+            "marker": 1
+          },
+          "parcel": {
+            "type": "steps",
+            "count": 4
+          },
+          "timer": {
+            "type": "rows",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "Origami's wide setting off",
+      "settingOn": false,
+      "providerVersion": 2,
+      "expect": {
+        "kind": "none"
+      }
+    },
+    {
+      "name": "app on launcher API v1",
+      "settingOn": true,
+      "providerVersion": 1,
+      "expect": {
+        "kind": "none"
+      }
+    },
+    {
+      "name": "folded: cover screen active",
+      "settingOn": true,
+      "providerVersion": 2,
+      "activeSurface": "cover",
+      "expect": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "description": "setHostSpace Bundle Origami sends on an unfolded Fold8 Ultra (inner screen active, 2-row Glance, cover last seen folded).",
+  "space": {
+    "version": 1,
+    "host": "dev.dawnofwar911.foldlauncher",
+    "hosting": true,
+    "wideAllowed": true,
+    "spaceGeneration": 7,
+    "surfaces": [
+      {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 828.0,
+        "heightDp": 236.0,
+        "rows": 2,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      },
+      {
+        "surface": "cover",
+        "active": false,
+        "widthDp": 380.0,
+        "heightDp": 96.0,
+        "rows": 1,
+        "columns": 4,
+        "cellWidthDp": 95.0,
+        "cellHeightDp": 96.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "folded",
+        "displayId": 1
+      }
+    ]
+  }
+}

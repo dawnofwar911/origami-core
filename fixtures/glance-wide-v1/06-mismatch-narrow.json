@@ -1,0 +1,163 @@
+{
+  "description": "Fallbacks. A layout built for another size is still drawn (and logged as a mismatch) until the app answers the new space. Under 600 dp, or a surface with no layout, gets today's card. Only one other card: one tile.",
+  "space": {
+    "version": 1,
+    "host": "dev.dawnofwar911.foldlauncher",
+    "hosting": true,
+    "wideAllowed": true,
+    "spaceGeneration": 5,
+    "surfaces": [
+      {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 860.0,
+        "heightDp": 236.0,
+        "rows": 2,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      }
+    ]
+  },
+  "feed": {
+    "version": 2,
+    "generation": 41,
+    "targets": [
+      {
+        "id": "calendar",
+        "rank": 0,
+        "score": 1.0,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "Design review"
+        },
+        "wide": {
+          "detail": {
+            "type": "rows",
+            "caption": "Rest of today",
+            "rows": [
+              {
+                "title": "Lunch with Sam",
+                "sub": "The Old Bell",
+                "lead": "12:30",
+                "stripe": -16738680,
+                "accent": true
+              },
+              {
+                "title": "1:1",
+                "sub": "Video call",
+                "lead": "15:00",
+                "stripe": -16738680
+              },
+              {
+                "title": "School pick-up",
+                "sub": "Wendover",
+                "lead": "17:30",
+                "stripe": -1499549
+              },
+              {
+                "title": "Gym",
+                "sub": "Aylesbury",
+                "lead": "19:00",
+                "stripe": -1499549
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "weather",
+        "rank": 1,
+        "score": 0.99,
+        "featureType": "FEATURE_WEATHER",
+        "headerAction": {
+          "id": "header",
+          "title": "",
+          "subtitle": "7°C"
+        }
+      }
+    ],
+    "wide": {
+      "version": 1,
+      "spaceGeneration": 4,
+      "layouts": [
+        {
+          "surface": "inner",
+          "layout": "tiles",
+          "forWidthDp": 700.0,
+          "forHeightDp": 236.0,
+          "tileCount": 3
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "built for 700 dp, drawn at 860 dp",
+      "settingOn": true,
+      "providerVersion": 2,
+      "expect": {
+        "kind": "tiles",
+        "tileCount": 3,
+        "sizeMismatch": true,
+        "tiles": {
+          "calendar": [
+            "weather"
+          ],
+          "weather": [
+            "calendar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "split screen, 560 dp",
+      "settingOn": true,
+      "providerVersion": 2,
+      "space": {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 560.0,
+        "heightDp": 236.0,
+        "rows": 2,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      },
+      "expect": {
+        "kind": "none"
+      }
+    },
+    {
+      "name": "a tablet ('main') with no layout for it",
+      "settingOn": true,
+      "providerVersion": 2,
+      "space": {
+        "surface": "main",
+        "active": true,
+        "widthDp": 900.0,
+        "heightDp": 236.0,
+        "rows": 2,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      },
+      "expect": {
+        "kind": "none"
+      }
+    }
+  ]
+}

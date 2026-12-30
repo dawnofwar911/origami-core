@@ -21,8 +21,14 @@ package dev.dawnofwar911.core.protocol
  * launcher finds and binds the Enhanced Glance app's provider service.
  */
 object LauncherApi {
-    /** The API version these AIDL files are. */
-    const val VERSION = 1
+    /**
+     * The API version these AIDL files are. 2 adds IGlanceProvider.setHostSpace (code 9) and the
+     * "wide" payload in getTargets (glance-wide v1, [GlanceWide]); everything in 1 is unchanged.
+     */
+    const val VERSION = 2
+
+    /** The first version with setHostSpace and the "wide" payload. */
+    const val VERSION_HOST_SPACE = 2
 
     /** Service intent action of the provider. */
     const val ACTION_GLANCE_PROVIDER = "dev.dawnofwar911.enhancedglance.action.GLANCE_PROVIDER"

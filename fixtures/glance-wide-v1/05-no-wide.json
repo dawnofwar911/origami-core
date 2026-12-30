@@ -1,0 +1,61 @@
+{
+  "description": "An Enhanced Glance that sends no wide payload (launcher API v1, or v2 before it has a space): today's card, nothing else changes.",
+  "space": {
+    "version": 1,
+    "host": "dev.dawnofwar911.foldlauncher",
+    "hosting": true,
+    "wideAllowed": true,
+    "spaceGeneration": 1,
+    "surfaces": [
+      {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 828.0,
+        "heightDp": 236.0,
+        "rows": 2,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      }
+    ]
+  },
+  "feed": {
+    "version": 1,
+    "generation": 5,
+    "targets": [
+      {
+        "id": "calendar",
+        "rank": 0,
+        "score": 1.0,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "Design review",
+          "subtitle": "In 12 min"
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "v1 app",
+      "settingOn": true,
+      "providerVersion": 1,
+      "expect": {
+        "kind": "none"
+      }
+    },
+    {
+      "name": "v2 app, no wide yet",
+      "settingOn": true,
+      "providerVersion": 2,
+      "expect": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "description": "Layout B with tiles = pinned (the pinned cards first, in the app's order, then the next ones). The parcel card names its own tiles (tileIds): unknown ids and the front card are skipped, then the usual order fills the rest.",
+  "space": {
+    "version": 1,
+    "host": "dev.dawnofwar911.foldlauncher",
+    "hosting": true,
+    "wideAllowed": true,
+    "spaceGeneration": 9,
+    "surfaces": [
+      {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 828.0,
+        "heightDp": 236.0,
+        "rows": 2,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      },
+      {
+        "surface": "cover",
+        "active": false,
+        "widthDp": 380.0,
+        "heightDp": 96.0,
+        "rows": 1,
+        "columns": 4,
+        "cellWidthDp": 95.0,
+        "cellHeightDp": 96.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "folded",
+        "displayId": 1
+      }
+    ]
+  },
+  "feed": {
+    "version": 2,
+    "generation": 41,
+    "targets": [
+      {
+        "id": "calendar",
+        "rank": 0,
+        "score": 1.0,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "Design review",
+          "subtitle": "In 12 min"
+        },
+        "wide": {
+          "detail": {
+            "type": "rows",
+            "caption": "Rest of today",
+            "rows": [
+              {
+                "title": "Lunch with Sam",
+                "sub": "The Old Bell",
+                "lead": "12:30",
+                "stripe": -16738680,
+                "accent": true
+              },
+              {
+                "title": "1:1",
+                "sub": "Video call",
+                "lead": "15:00",
+                "stripe": -16738680
+              },
+              {
+                "title": "School pick-up",
+                "sub": "Wendover",
+                "lead": "17:30",
+                "stripe": -1499549
+              },
+              {
+                "title": "Gym",
+                "sub": "Aylesbury",
+                "lead": "19:00",
+                "stripe": -1499549
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "energy",
+        "rank": 1,
+        "score": 0.99,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "Cheap 02:00–04:00"
+        },
+        "wide": {
+          "detail": {
+            "type": "chart",
+            "caption": "Agile today",
+            "chart": {
+              "kind": "level_bars",
+              "values": [
+                12.0,
+                13.7,
+                15.4,
+                17.1,
+                12.8,
+                14.5,
+                16.2,
+                17.9,
+                25.6,
+                27.3,
+                29.0,
+                30.7,
+                12.0,
+                13.7,
+                15.4,
+                17.1,
+                18.8,
+                20.5,
+                22.2,
+                23.9,
+                25.6,
+                27.3,
+                29.0,
+                30.7,
+                12.0,
+                13.7,
+                15.4,
+                17.1,
+                18.8,
+                20.5,
+                22.2,
+                23.9,
+                25.6,
+                27.3,
+                29.0,
+                30.7,
+                12.0,
+                13.7,
+                15.4,
+                17.1,
+                18.8,
+                20.5,
+                22.2,
+                23.9,
+                25.6,
+                27.3,
+                29.0,
+                30.7
+              ],
+              "labelIndices": [
+                0,
+                12,
+                24,
+                36
+              ],
+              "labelTexts": [
+                "00:00",
+                "06:00",
+                "12:00",
+                "18:00"
+              ],
+              "highlightFrom": 4,
+              "highlightTo": 7,
+              "marker": 1,
+              "low": 10.0,
+              "high": 30.0,
+              "min": 0.0
+            },
+            "stats": [
+              {
+                "label": "Now",
+                "value": "21.4p"
+              },
+              {
+                "label": "Cheapest",
+                "value": "02:00–04:00",
+                "accent": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "weather",
+        "rank": 2,
+        "score": 0.98,
+        "featureType": "FEATURE_WEATHER",
+        "headerAction": {
+          "id": "header",
+          "title": "",
+          "subtitle": "7°C"
+        },
+        "wide": {
+          "pinned": true,
+          "tileTitle": "Tue 12 Jan"
+        }
+      },
+      {
+        "id": "parcel",
+        "rank": 3,
+        "score": 0.97,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "Parcel arriving today"
+        },
+        "wide": {
+          "tileIds": [
+            "energy",
+            "ghost",
+            "parcel",
+            "music"
+          ],
+          "detail": {
+            "type": "steps",
+            "steps": [
+              "Ordered",
+              "Shipped",
+              "Out for delivery",
+              "Delivered"
+            ],
+            "current": 2,
+            "caption": "DPD · 12:40–13:40"
+          }
+        }
+      },
+      {
+        "id": "music",
+        "rank": 4,
+        "score": 0.96,
+        "featureType": "FEATURE_MEDIA",
+        "headerAction": {
+          "id": "header",
+          "title": "Midnight City",
+          "subtitle": "M83"
+        },
+        "wide": {
+          "pinned": true
+        }
+      }
+    ],
+    "wide": {
+      "version": 1,
+      "spaceGeneration": 9,
+      "layouts": [
+        {
+          "surface": "inner",
+          "layout": "tiles",
+          "forWidthDp": 828.0,
+          "forHeightDp": 236.0,
+          "tileCount": 3,
+          "tileMode": "pinned"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "pinned tiles",
+      "settingOn": true,
+      "providerVersion": 2,
+      "expect": {
+        "kind": "tiles",
+        "tileCount": 3,
+        "heroShare": 0.6,
+        "sizeMismatch": false,
+        "tiles": {
+          "calendar": [
+            "weather",
+            "music",
+            "energy"
+          ],
+          "energy": [
+            "weather",
+            "music",
+            "parcel"
+          ],
+          "weather": [
+            "music",
+            "parcel",
+            "calendar"
+          ],
+          "parcel": [
+            "energy",
+            "music",
+            "weather"
+          ]
+        },
+        "panels": {
+          "calendar": {
+            "type": "rows",
+            "count": 3
+          },
+          "energy": {
+            "type": "chart",
+            "count": 24,
+            "labels": 2,
+            "stats": 0
+          },
+          "weather": {
+            "type": "none"
+          },
+          "parcel": {
+            "type": "steps",
+            "count": 4
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "description": "Layout A (Wide card) on a 1-row Glance: no tiles, the full room. A panel type the host doesn't know ('map') draws no panel; the card fills the hero.",
+  "space": {
+    "version": 1,
+    "host": "dev.dawnofwar911.foldlauncher",
+    "hosting": true,
+    "wideAllowed": true,
+    "spaceGeneration": 2,
+    "surfaces": [
+      {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 828.0,
+        "heightDp": 118.0,
+        "rows": 1,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      },
+      {
+        "surface": "cover",
+        "active": false,
+        "widthDp": 380.0,
+        "heightDp": 96.0,
+        "rows": 1,
+        "columns": 4,
+        "cellWidthDp": 95.0,
+        "cellHeightDp": 96.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "folded",
+        "displayId": 1
+      }
+    ]
+  },
+  "feed": {
+    "version": 2,
+    "generation": 41,
+    "targets": [
+      {
+        "id": "f1",
+        "rank": 0,
+        "score": 1.0,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "Results · Abu Dhabi GP",
+          "subtitle": "1 VER 2 PIA 3 ANT"
+        },
+        "wide": {
+          "panel": "f1_standings",
+          "detail": {
+            "type": "rows",
+            "caption": "Drivers' championship",
+            "rows": [
+              {
+                "title": "NOR",
+                "lead": "1",
+                "trailing": "400",
+                "accent": true
+              },
+              {
+                "title": "PIA",
+                "lead": "2",
+                "trailing": "377",
+                "accent": false
+              },
+              {
+                "title": "VER",
+                "lead": "3",
+                "trailing": "354",
+                "accent": false
+              },
+              {
+                "title": "RUS",
+                "lead": "4",
+                "trailing": "331",
+                "accent": false
+              },
+              {
+                "title": "LEC",
+                "lead": "5",
+                "trailing": "308",
+                "accent": false
+              },
+              {
+                "title": "HAM",
+                "lead": "6",
+                "trailing": "285",
+                "accent": false
+              },
+              {
+                "title": "ANT",
+                "lead": "7",
+                "trailing": "262",
+                "accent": false
+              },
+              {
+                "title": "ALB",
+                "lead": "8",
+                "trailing": "239",
+                "accent": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "warning",
+        "rank": 1,
+        "score": 0.99,
+        "featureType": "FEATURE_WEATHER_ALERT",
+        "headerAction": {
+          "id": "header",
+          "title": "Yellow warning · Wind"
+        },
+        "wide": {
+          "panel": "warning",
+          "detail": {
+            "type": "note",
+            "title": "Yellow warning · Wind",
+            "body": "Gusts of 50–60 mph, mainly coastal.",
+            "chips": [
+              "Until 18:00",
+              "Met Office",
+              "South East",
+              "Updated 09:12",
+              "Extra"
+            ]
+          }
+        }
+      },
+      {
+        "id": "countdowns",
+        "rank": 2,
+        "score": 0.98,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "12 days to Holiday"
+        },
+        "wide": {
+          "panel": "countdowns",
+          "detail": {
+            "type": "stats",
+            "boxed": true,
+            "stats": [
+              {
+                "value": "12 days",
+                "sub": "Holiday"
+              },
+              {
+                "value": "40 days",
+                "sub": "Birthday"
+              },
+              {
+                "value": "75 days",
+                "sub": "Baby due"
+              },
+              {
+                "value": "90 days",
+                "sub": "Race"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "battery",
+        "rank": 3,
+        "score": 0.97,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "64% — Full in 35 min"
+        },
+        "wide": {
+          "panel": "battery",
+          "detail": {
+            "type": "chart",
+            "chart": {
+              "kind": "ring",
+              "values": [
+                64
+              ]
+            },
+            "stats": [
+              {
+                "label": "Phone",
+                "value": "64%"
+              },
+              {
+                "label": "Full in",
+                "value": "35 min"
+              },
+              {
+                "label": "Watch",
+                "value": "80%"
+              },
+              {
+                "label": "Buds",
+                "value": "55%"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "uv",
+        "rank": 4,
+        "score": 0.96,
+        "featureType": "FEATURE_UNDEFINED",
+        "headerAction": {
+          "id": "header",
+          "title": "UV 7 today"
+        },
+        "wide": {
+          "panel": "uv",
+          "detail": {
+            "type": "chart",
+            "chart": {
+              "kind": "scale",
+              "values": [
+                7
+              ],
+              "min": 0,
+              "max": 11,
+              "low": 3,
+              "high": 8
+            },
+            "stats": [
+              {
+                "label": "UV now",
+                "value": "7"
+              },
+              {
+                "label": "Peak",
+                "value": "13:00"
+              },
+              {
+                "label": "Burn",
+                "value": "20 min"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "leaveby",
+        "rank": 5,
+        "score": 0.95,
+        "featureType": "FEATURE_TIME_TO_LEAVE",
+        "headerAction": {
+          "id": "header",
+          "title": "Leave by 08:20 for Dentist",
+          "subtitle": "25 min drive"
+        },
+        "wide": {
+          "panel": "route",
+          "detail": {
+            "type": "map",
+            "points": [
+              [
+                51.8,
+                -0.9
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "wide": {
+      "version": 1,
+      "spaceGeneration": 2,
+      "layouts": [
+        {
+          "surface": "inner",
+          "layout": "card",
+          "forWidthDp": 828.0,
+          "forHeightDp": 118.0,
+          "tileCount": 0
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "wide card",
+      "settingOn": true,
+      "providerVersion": 2,
+      "expect": {
+        "kind": "card",
+        "tileCount": 0,
+        "heroShare": 1.0,
+        "sizeMismatch": false,
+        "tiles": {
+          "f1": []
+        },
+        "panels": {
+          "f1": {
+            "type": "rows",
+            "count": 5
+          },
+          "warning": {
+            "type": "note",
+            "chips": 3
+          },
+          "countdowns": {
+            "type": "stats",
+            "count": 4
+          },
+          "battery": {
+            "type": "chart",
+            "count": 1,
+            "stats": 3
+          },
+          "uv": {
+            "type": "chart",
+            "count": 1,
+            "stats": 2
+          },
+          "leaveby": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  ]
+}

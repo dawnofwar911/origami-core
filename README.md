@@ -7,7 +7,8 @@ kept in one place so the three apps can't drift apart.
 
 | Path | What |
 |---|---|
-| `core-protocol/` | Android library `dev.dawnofwar911.core.protocol`, no dependencies. The Enhanced Glance launcher API AIDL (`dev.dawnofwar911.enhancedglance.api.IGlanceProvider` / `IGlanceListener`, launcher API v1) and the wire constants: `GlassKeys` (`dev.dawnofwar911.glass.*`), `LauncherApi`, `GlancePost` (GLANCE_POST / GLANCE_REMOVE), `GlanceBundles` (action Bundle keys: `titleFormat`, `countdownEndsAt`, `emphasis`), `LauncherColors` (opt-in "Use launcher's colours" contract: provider authority, `getScheme` call, payload keys, change broadcast), `Packages`, `SigningPins`. |
+| `core-protocol/` | Android library `dev.dawnofwar911.core.protocol`, no dependencies. The Enhanced Glance launcher API AIDL (`dev.dawnofwar911.enhancedglance.api.IGlanceProvider` / `IGlanceListener`, launcher API v1) and the wire constants: `GlassKeys` (`dev.dawnofwar911.glass.*`), `LauncherApi`, `GlancePost` (GLANCE_POST / GLANCE_REMOVE), `GlanceBundles` (action Bundle keys: `titleFormat`, `countdownEndsAt`, `emphasis`), `LauncherColors` (opt-in "Use launcher's colours" contract: provider authority, `getScheme` call, payload keys, change broadcast), `GlanceWide` + `GlanceHost` (glance-wide v1: wide At a Glance on an unfolded inner screen; launcher API v2 `setHostSpace`), `Packages`, `SigningPins`. |
+| `fixtures/glance-wide-v1/` | JSON fixtures of the glance-wide v1 Bundles with the host's expected decisions, shared by Origami's and Enhanced Glance's tests. The contract itself: Origami's `docs/contracts/glance-wide-v1.md`. |
 
 Glance and feed logic lives in the Enhanced Glance and Enhanced Feed apps; this repo holds only the shared wire contract.
 
@@ -33,7 +34,7 @@ Lowest L* 4, Bright L* 24; light theme as in that file). Each app implements thi
 
 ```sh
 git submodule add https://github.com/dawnofwar911/origami-core.git core
-git -C core checkout v0.2.1
+git -C core checkout v0.3.0
 git add .gitmodules core
 ```
 
@@ -54,6 +55,14 @@ project(":core-protocol").projectDir = file("core/core-protocol")
 Then `implementation(project(":core-protocol"))` in the app module, and check out with submodules in
 CI (`actions/checkout` with `submodules: true`). The module applies `com.android.library` without a
 version, so the app's root build must have AGP on its classpath (e.g. `alias(libs.plugins.android.application) apply false`).
+
+## Versions
+
+- **v0.3.0**: glance-wide v1. `IGlanceProvider.setHostSpace(Bundle)` = code 9, `LauncherApi.VERSION` 2
+  (`VERSION_HOST_SPACE`), `GlanceWide` (space, layouts, detail panel keys and limits), `GlanceHost` (Origami's
+  "hosted" provider + broadcast), `fixtures/glance-wide-v1/`. Affects Origami and Enhanced Glance. Launchers that
+  check a minimum version must not use `LauncherApi.VERSION` as the minimum (it is the newest).
+- v0.2.1: Enhanced Glance / Feed signing pins -> release-2 keys (release-1 kept). v0.2.0: `LauncherColors`. v0.1.2: `GlanceBundles` header keys. v0.1.x: launcher API v1, glass keys, pins.
 
 ## Licence
 

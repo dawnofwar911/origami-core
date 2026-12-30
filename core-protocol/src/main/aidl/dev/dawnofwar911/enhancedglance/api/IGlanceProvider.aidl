@@ -20,14 +20,15 @@ import android.os.Bundle;
 import dev.dawnofwar911.enhancedglance.api.IGlanceListener;
 
 /**
- * Enhanced Glance launcher API, version 1 (final). See docs/LAUNCHER_API.md.
+ * Enhanced Glance launcher API, version 2 (v1 final + setHostSpace). See docs/LAUNCHER_API.md
+ * and, for method 9, Origami's docs/contracts/glance-wide-v1.md.
  *
  * Copy this file and IGlanceListener.aidl into the launcher unchanged (same package): the
  * interface descriptor and the transaction codes below are the contract. Methods are only ever
  * added at the end with a new code; existing codes never change meaning.
  */
 interface IGlanceProvider {
-    /** The API version this app speaks (1 for this file). */
+    /** The API version this app speaks (2 for this file; 1 = everything up to method 8). */
     int getVersion() = 1;
 
     /**
@@ -67,4 +68,17 @@ interface IGlanceProvider {
      * confirmation), or null when the card or action is gone or has nothing to send.
      */
     Bundle getActionIntent(String targetId, String actionId) = 8;
+
+    /**
+     * v2 (glance-wide v1). The launcher tells the app the space it draws the cards in: a Bundle
+     * with "version" (1), "host" (the launcher's package), "hosting" (true while the launcher draws
+     * this app's cards), "wideAllowed", "spaceGeneration" (long, bumped on every change) and
+     * "surfaces" (ArrayList<Bundle>, one per screen: size in dp, rows, columns, density, font
+     * scale, posture, which one is active). Sent after registerListener, before getTargets, and
+     * again (debounced) whenever the space changes: fold / unfold, resize, the launcher's own
+     * height setting. The app answers through the normal getTargets / onTargetsChanged cycle with
+     * a "wide" payload sized for that space. Only call it when getVersion() >= 2: an older binder
+     * doesn't know code 9. Keys: origami-core GlanceWide.
+     */
+    void setHostSpace(in Bundle space) = 9;
 }

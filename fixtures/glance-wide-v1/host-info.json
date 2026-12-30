@@ -1,0 +1,41 @@
+{
+  "description": "GlanceHost getHost reply (content://dev.dawnofwar911.foldlauncher.glancehost, call 'getHost').",
+  "host": {
+    "version": 1,
+    "contract": "glance-wide",
+    "contractVersion": 1,
+    "hosting": true,
+    "wideAllowed": true,
+    "updatedAt": 1767138000000,
+    "surfaces": [
+      {
+        "surface": "inner",
+        "active": true,
+        "widthDp": 828.0,
+        "heightDp": 236.0,
+        "rows": 2,
+        "columns": 6,
+        "cellWidthDp": 138.0,
+        "cellHeightDp": 118.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "unfolded",
+        "displayId": 0
+      },
+      {
+        "surface": "cover",
+        "active": false,
+        "widthDp": 380.0,
+        "heightDp": 96.0,
+        "rows": 1,
+        "columns": 4,
+        "cellWidthDp": 95.0,
+        "cellHeightDp": 96.0,
+        "densityDpi": 420,
+        "fontScale": 1.0,
+        "posture": "folded",
+        "displayId": 1
+      }
+    ]
+  }
+}
