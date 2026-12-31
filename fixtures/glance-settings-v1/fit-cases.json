@@ -1,0 +1,253 @@
+{
+  "note": "Fit rules (contract section 5). size = Origami's host settings; measured = last inner surface (null: unmeasured estimate 400/820 dp wide, 100 dp a row). expect.fit: fits | needsBigger(to) | wideOff | cantFit(why); shownNow = option drawn now for the chosen one (null = the usual card).",
+  "option": "glance_wide_layout from get-settings.json",
+  "cases": [
+    {
+      "name": "dashboard at 2 rows full width (Alex, build 313)",
+      "size": {
+        "rows": 2,
+        "width": "full",
+        "placement": "pinned"
+      },
+      "measured": {
+        "widthDp": 828,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "wideAllowed": true,
+      "option": "dashboard",
+      "expect": {
+        "fit": "needsBigger",
+        "to": {
+          "rows": 3,
+          "width": "full"
+        },
+        "text": "Needs 3 rows (both screens)",
+        "shownNow": "tiles"
+      }
+    },
+    {
+      "name": "dashboard at 3 rows",
+      "size": {
+        "rows": 3,
+        "width": "full",
+        "placement": "pinned"
+      },
+      "measured": {
+        "widthDp": 828,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "wideAllowed": true,
+      "option": "dashboard",
+      "expect": {
+        "fit": "fits",
+        "shownNow": "dashboard"
+      }
+    },
+    {
+      "name": "tiles at normal width",
+      "size": {
+        "rows": 2,
+        "width": "normal",
+        "placement": "pinned"
+      },
+      "measured": {
+        "widthDp": 400,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "wideAllowed": true,
+      "option": "tiles",
+      "expect": {
+        "fit": "needsBigger",
+        "to": {
+          "rows": 2,
+          "width": "full"
+        },
+        "text": "Needs Full width on the inner screen",
+        "shownNow": null
+      }
+    },
+    {
+      "name": "dashboard, 1 row normal, unmeasured",
+      "size": {
+        "rows": 1,
+        "width": "normal",
+        "placement": "pinned"
+      },
+      "measured": null,
+      "wideAllowed": true,
+      "option": "dashboard",
+      "expect": {
+        "fit": "needsBigger",
+        "to": {
+          "rows": 3,
+          "width": "full"
+        },
+        "text": "Needs Full width and 3 rows"
+      }
+    },
+    {
+      "name": "wide layouts off",
+      "size": {
+        "rows": 3,
+        "width": "full",
+        "placement": "pinned"
+      },
+      "measured": {
+        "widthDp": 828,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "wideAllowed": false,
+      "option": "card",
+      "expect": {
+        "fit": "wideOff",
+        "shownNow": null
+      }
+    },
+    {
+      "name": "Move anywhere",
+      "size": {
+        "rows": 2,
+        "width": "full",
+        "placement": "free"
+      },
+      "measured": {
+        "widthDp": 828,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "wideAllowed": true,
+      "option": "dashboard",
+      "expect": {
+        "fit": "cantFit",
+        "why": "free_placement"
+      }
+    },
+    {
+      "name": "no requirement",
+      "size": {
+        "rows": 1,
+        "width": "normal",
+        "placement": "pinned"
+      },
+      "measured": null,
+      "wideAllowed": false,
+      "option": "next (glance_wide_tiles)",
+      "expect": {
+        "fit": "fits"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "name": "min sizes from 2 rows",
+      "size": {
+        "rows": 2,
+        "width": "full",
+        "placement": "pinned"
+      },
+      "measured": {
+        "widthDp": 828,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "extras": {
+        "minWidthDp": 600,
+        "minHeightDp": 250,
+        "reason": "Dashboard"
+      },
+      "expect": {
+        "rows": 3,
+        "width": "full"
+      }
+    },
+    {
+      "name": "already big enough",
+      "size": {
+        "rows": 3,
+        "width": "full",
+        "placement": "pinned"
+      },
+      "measured": {
+        "widthDp": 828,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "extras": {
+        "minWidthDp": 600,
+        "minHeightDp": 250
+      },
+      "expect": null
+    },
+    {
+      "name": "explicit rows never shrink width",
+      "size": {
+        "rows": 2,
+        "width": "full",
+        "placement": "pinned"
+      },
+      "measured": {
+        "widthDp": 828,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "extras": {
+        "rows": 3,
+        "width": "normal"
+      },
+      "expect": {
+        "rows": 3,
+        "width": "full"
+      }
+    },
+    {
+      "name": "can't fit",
+      "size": {
+        "rows": 2,
+        "width": "full",
+        "placement": "pinned"
+      },
+      "measured": {
+        "widthDp": 828,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "extras": {
+        "minWidthDp": 600,
+        "minHeightDp": 900
+      },
+      "expect": null
+    },
+    {
+      "name": "Move anywhere",
+      "size": {
+        "rows": 2,
+        "width": "full",
+        "placement": "free"
+      },
+      "measured": {
+        "widthDp": 828,
+        "heightDp": 195,
+        "rows": 2,
+        "cellHeightDp": 118
+      },
+      "extras": {
+        "minWidthDp": 600,
+        "minHeightDp": 250
+      },
+      "expect": null
+    }
+  ]
+}
