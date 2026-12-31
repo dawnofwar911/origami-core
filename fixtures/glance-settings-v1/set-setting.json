@@ -1,0 +1,207 @@
+{
+  "request": {
+    "version": 1,
+    "host": "dev.dawnofwar911.foldlauncher",
+    "key": "glance_wide_layout",
+    "value": "tiles",
+    "revision": 4
+  },
+  "reply": {
+    "ok": true,
+    "version": 1,
+    "contract": "glance-settings",
+    "contractVersion": 1,
+    "revision": 5,
+    "sections": [
+      {
+        "id": "layout",
+        "title": "Layout",
+        "items": [
+          {
+            "key": "glance_wide_layout",
+            "type": "choice",
+            "title": "Wide layout",
+            "summary": "On the unfolded inner screen",
+            "screen": "inner",
+            "value": "tiles",
+            "options": [
+              {
+                "value": "card",
+                "title": "Wide card",
+                "summary": "The card with its detail beside it",
+                "requires": {
+                  "minWidthDp": 600
+                }
+              },
+              {
+                "value": "tiles",
+                "title": "Card + tiles",
+                "summary": "The card, its detail and three small cards",
+                "requires": {
+                  "minWidthDp": 600
+                }
+              },
+              {
+                "value": "dashboard",
+                "title": "Dashboard",
+                "summary": "The card on top, four small cards below",
+                "fallback": "tiles",
+                "requires": {
+                  "minWidthDp": 600,
+                  "minHeightDp": 250
+                }
+              }
+            ]
+          },
+          {
+            "key": "glance_wide_tiles",
+            "type": "choice",
+            "title": "Tiles show",
+            "screen": "inner",
+            "value": "next",
+            "options": [
+              {
+                "value": "next",
+                "title": "Next cards"
+              },
+              {
+                "value": "pinned",
+                "title": "Pinned cards first"
+              }
+            ]
+          },
+          {
+            "key": "glance_wide_pinned",
+            "type": "link",
+            "title": "Pinned cards",
+            "summary": "Choose which cards stay on the tiles",
+            "target": "pinned"
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Cards",
+        "items": [
+          {
+            "key": "cards",
+            "type": "link",
+            "title": "Cards and order",
+            "summary": "What shows, and in which order",
+            "target": "cards"
+          },
+          {
+            "key": "header",
+            "type": "link",
+            "title": "Date and time",
+            "target": "header"
+          }
+        ]
+      }
+    ]
+  },
+  "refused": {
+    "request": {
+      "version": 1,
+      "host": "dev.dawnofwar911.foldlauncher",
+      "key": "glance_wide_layout",
+      "value": "hexagon",
+      "revision": 4
+    },
+    "reply": {
+      "ok": false,
+      "error": "bad_value",
+      "version": 1,
+      "contract": "glance-settings",
+      "contractVersion": 1,
+      "revision": 4,
+      "sections": [
+        {
+          "id": "layout",
+          "title": "Layout",
+          "items": [
+            {
+              "key": "glance_wide_layout",
+              "type": "choice",
+              "title": "Wide layout",
+              "summary": "On the unfolded inner screen",
+              "screen": "inner",
+              "value": "dashboard",
+              "options": [
+                {
+                  "value": "card",
+                  "title": "Wide card",
+                  "summary": "The card with its detail beside it",
+                  "requires": {
+                    "minWidthDp": 600
+                  }
+                },
+                {
+                  "value": "tiles",
+                  "title": "Card + tiles",
+                  "summary": "The card, its detail and three small cards",
+                  "requires": {
+                    "minWidthDp": 600
+                  }
+                },
+                {
+                  "value": "dashboard",
+                  "title": "Dashboard",
+                  "summary": "The card on top, four small cards below",
+                  "fallback": "tiles",
+                  "requires": {
+                    "minWidthDp": 600,
+                    "minHeightDp": 250
+                  }
+                }
+              ]
+            },
+            {
+              "key": "glance_wide_tiles",
+              "type": "choice",
+              "title": "Tiles show",
+              "screen": "inner",
+              "value": "next",
+              "options": [
+                {
+                  "value": "next",
+                  "title": "Next cards"
+                },
+                {
+                  "value": "pinned",
+                  "title": "Pinned cards first"
+                }
+              ]
+            },
+            {
+              "key": "glance_wide_pinned",
+              "type": "link",
+              "title": "Pinned cards",
+              "summary": "Choose which cards stay on the tiles",
+              "target": "pinned"
+            }
+          ]
+        },
+        {
+          "id": "content",
+          "title": "Cards",
+          "items": [
+            {
+              "key": "cards",
+              "type": "link",
+              "title": "Cards and order",
+              "summary": "What shows, and in which order",
+              "target": "cards"
+            },
+            {
+              "key": "header",
+              "type": "link",
+              "title": "Date and time",
+              "target": "header"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

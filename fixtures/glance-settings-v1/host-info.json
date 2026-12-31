@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "contract": "glance-wide",
+  "contractVersion": 1,
+  "hosting": true,
+  "wideAllowed": true,
+  "updatedAt": 1798692000000,
+  "surfaces": [],
+  "settingsVersion": 1,
+  "hostSettings": {
+    "version": 1,
+    "rows": 2,
+    "maxRows": 3,
+    "width": "full",
+    "placement": "pinned",
+    "plate": true,
+    "plateFrosted": true,
+    "wideAllowed": true,
+    "canResize": true,
+    "isDefaultHome": true,
+    "screens": {
+      "placement": "both",
+      "rows": "both",
+      "width": "inner",
+      "plate": "both",
+      "plateFrosted": "both",
+      "wideAllowed": "inner"
+    }
+  }
+}

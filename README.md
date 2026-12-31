@@ -9,6 +9,7 @@ kept in one place so the three apps can't drift apart.
 |---|---|
 | `core-protocol/` | Android library `dev.dawnofwar911.core.protocol`, no dependencies. The Enhanced Glance launcher API AIDL (`dev.dawnofwar911.enhancedglance.api.IGlanceProvider` / `IGlanceListener`, launcher API v1) and the wire constants: `GlassKeys` (`dev.dawnofwar911.glass.*`), `LauncherApi`, `GlancePost` (GLANCE_POST / GLANCE_REMOVE), `GlanceBundles` (action Bundle keys: `titleFormat`, `countdownEndsAt`, `emphasis`), `LauncherColors` (opt-in "Use launcher's colours" contract: provider authority, `getScheme` call, payload keys, change broadcast), `GlanceWide` + `GlanceHost` (glance-wide v1: wide At a Glance on an unfolded inner screen; launcher API v2 `setHostSpace`), `Packages`, `SigningPins`. |
 | `fixtures/glance-wide-v1/` | JSON fixtures of the glance-wide v1 Bundles with the host's expected decisions, shared by Origami's and Enhanced Glance's tests. The contract itself: Origami's `docs/contracts/glance-wide-v1.md`. |
+| `fixtures/glance-settings-v1/` | glance-settings v1 (`GlanceSettings`): Enhanced Glance's settings schema (getSettings / setSetting), Origami's getHost with `hostSettings`, and the fit / size-request cases both apps must agree on. The contract: Origami's `docs/contracts/glance-settings-v1.md`. |
 
 Glance and feed logic lives in the Enhanced Glance and Enhanced Feed apps; this repo holds only the shared wire contract.
 
