@@ -59,6 +59,9 @@ version, so the app's root build must have AGP on its classpath (e.g. `alias(lib
 
 ## Versions
 
+- **Unreleased**: glass texture (`GlassKeys.VERSION` 2, `VERSION_TEXTURE`): `KEY_TEXTURE` (`"none"` / `"film"` / `"paper"`)
+  and `KEY_TEXTURE_INTENSITY` (Float 0..1) in the overlay `windowAttached2` bundle, so a feed draws the launcher's grain.
+  Additive, every key optional. Affects Origami (sends) and Enhanced Feed (reads).
 - **v0.3.0**: glance-wide v1. `IGlanceProvider.setHostSpace(Bundle)` = code 9, `LauncherApi.VERSION` 2
   (`VERSION_HOST_SPACE`), `GlanceWide` (space, layouts, detail panel keys and limits), `GlanceHost` (Origami's
   "hosted" provider + broadcast), `fixtures/glance-wide-v1/`. Affects Origami and Enhanced Glance. Launchers that
