@@ -96,7 +96,7 @@ persimmon `#FFB59A` dark / `#E8643C` light, `origamiDotColor()`), and the dock's
 
 | Control | When | Look |
 |---|---|---|
-| **Segmented buttons** | 2–3 short choices (≤ 16 chars each) on one row | Label, then buttons under it, 40 dp, full width. See 4.3 on ticks and Drift on the two styles. |
+| **Segmented buttons** | 2–3 short choices (≤ 16 chars each) on one row | Label, then buttons under it, 40 dp, full width. One style in all three apps: `OrigamiSegmentedRow` (connected, filled `primary` selected, with the check; D1/D2). See 4.3 on ticks. |
 | **Tile picker** | A visual preset that's hard to describe in words (Folders › Style) | 90 dp tiles, 14 dp corners, 48 dp picture; selected = `primaryContainer`, SemiBold label; **no tick** (`OrigamiTilePicker`) |
 | **Swatch row** | Accent colour | 46 dp circles, selected one has a 2.5 dp `primary` ring and a tick (`OrigamiSwatchRow`) |
 | **Chips** | Sets you add to or remove from (topics, muted words, leagues) | M3 `InputChip` / `SuggestionChip` / `FilterChip` with no leading tick. Not for single choices (use segmented buttons) |
@@ -124,7 +124,8 @@ Don't add a tick to any other button, tile, chip, card or row. A mock that shows
 | After a change that moved items | A home-screen snackbar with **Undo**. In Settings there's also an "Undo last …" row in its own card, shown only while there's something to undo (`GlanceResizeUndoGroup`) |
 | Dialog buttons | Text buttons in the accent, 12 % accent ripple (`OrigamiDialogs.styleButton`) |
 | Primary action on a Glance card | Filled pill in the wallpaper accent, no text shadow (ringing timer's **Stop**); others tonal (2-row) or outlined (1-row) (`GlanceButtonStyle`) |
-| Row fix (EF Health card) | `FilledTonalButton` at the row end |
+| Button inside a row | `FilledTonalButton` at the row end (EF Health fix, EG "Change in Origami"). Not outlined |
+| Confirm pair (sheet or dialog) | `TextButton` Cancel + filled confirm, all three apps. Not outlined |
 
 ### 4.5 Dialogs and sheets
 
@@ -217,11 +218,11 @@ see-through backdrop (not on a card) gets a soft shadow.
 
 | # | Where | What differs | Suggested fix |
 |---|---|---|---|
-| D1 | Segmented buttons | Two looks: Origami `OrigamiSegmentedRow` = M3 expressive connected `ToggleButton` (filled `primary` selected, `surfaceContainerHighest` unselected, 18 dp check). Origami Updates › Update channel, EG `SegmentedPreference` and EF `SegmentedPreference` = classic outlined M3 `SegmentedButton` (default colours and check) | Agree on one (Alex to choose); then switch the others over in one PR per app |
+| D1 | Segmented buttons | ~~Two looks: Origami `OrigamiSegmentedRow` (connected, filled) vs classic outlined M3 `SegmentedButton` in Origami Updates › Update channel, EG and EF `SegmentedPreference`~~ **Resolved (Alex, 2 Jan 2027 07:15): one style in all three apps, Origami's filled connected look (`OrigamiSegmentedRow`: M3 expressive connected `ToggleButton`, filled `primary` selected, `surfaceContainerHighest` unselected, 18 dp check kept per D2)** | EG/EF are switching `SegmentedPreference` over (their projects); Origami Updates › Update channel still uses the outlined `SegmentedButton` and should move to `OrigamiSegmentedRow` |
 | D2 | Check ticks | ~~Both segmented styles show a check on the selected segment~~ **Resolved (Alex, 2 Jan 2027 06:39): keep the tick on the selected segment in all three apps. It is the standard** (4.3) | None. Don't remove it |
 | D3 | Glance & Feed › Size and position | Height/Width use `FilterChip`s (`OrigamiGlanceUnified.Chips`) for a single choice | Segmented buttons (v3 audit, change A3) |
 | D4 | Same page | Now/After preview pair pops in mid-page (two previews) | One live preview pinned at the top (v3 A1) |
-| D5 | Secondary row buttons | Origami uses TextButton Cancel + filled Apply; EG "Change in Origami" uses `OutlinedButton`; EF Health uses `FilledTonalButton`; EG/EF Updates sheet Cancel uses `OutlinedButton`, Origami dialogs `TextButton` | Dialog/confirm = TextButton + filled; a button inside a row = tonal. Pick one and write it here |
+| D5 | Secondary row buttons | ~~Mixed: EG "Change in Origami" `OutlinedButton`, EG/EF Updates sheet Cancel `OutlinedButton`~~ **Resolved (2 Jan 2027): EG/EF now follow 4.4**: a confirm pair is a `TextButton` Cancel + filled confirm; a button inside a row is tonal (`FilledTonalButton`) | None; new buttons follow 4.4 |
 | D6 | Hard-coded colours | `DockStyle.peach` rgb(255,196,166)/(176,92,56) and `origamiDotColor()` `#FFB59A`/`#E8643C` ignore the scheme; on a non-peach accent they clash | Derive from `primary` (dock) and decide whether the dot should be `primary` or stay persimmon |
 | D7 | Second hue | Per-screen peek uses `tertiary` for the pill and the "Editing Cover screen" subtitle | Intentional (peek must look different); keep it to peek only |
 | D8 | EF "New" badge | `NewBadge` on suggested topics is a `primaryContainer` tag (`YourFeedSettings.kt`) | Against "no coloured tags": make it a grey line or drop it (EF project) |
