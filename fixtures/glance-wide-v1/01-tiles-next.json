@@ -1,5 +1,11 @@
 {
   "description": "Layout B (Card + tiles) on the unfolded inner screen, tiles = the next cards. Five panel types, capped to the compact room the app sent.",
+  "providerComputed": {
+    "keys": [
+      "feed.wide.layouts[].room"
+    ],
+    "note": "The room in 'feed' is an example input, not a value the provider must send: Enhanced Glance works it out from the real surface size (at 828x236 dp, layout B, it sends rows 8, stats 3, hours 4, chips 2, bars 48, chartStats 2). Hosts cap each panel to the room in 'feed' and 'expect' follows it; a provider comparing its own decisions with this fixture skips 'room'."
+  },
   "space": {
     "version": 1,
     "host": "dev.dawnofwar911.foldlauncher",
