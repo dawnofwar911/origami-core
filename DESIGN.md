@@ -186,7 +186,18 @@ For the same-screen case:
   `OrigamiRowCondition` (`shownWhen = …`), e.g. `DOCK_BOTTOM` for Dock › Strip height/width.
 - **Exception: screen-only settings.** A setting that only applies to one screen keeps the grey
   "Inner screen" / "Cover screen" hint and stays visible and editable while you edit the other screen
-  (`ScreenOnlyGate`, 4.1). Don't hide those.
+  (`ScreenOnlyGate`, 4.1). Don't hide those, on a foldable.
+- **A device that doesn't fold is one screen: hide every fold option** (Alex, 2 Jan 2027). It is a
+  same-device blocker, so the rows hide (never grey, no reason line), their values are kept and
+  search leaves them out: the per-screen switches and caption, rows that only mean something on a
+  folding phone (unfold motion, fold-aware panes, the cover's compact rows, inner screen widths and
+  dock styles, Force screen profile), and screen-only rows for the other size of screen. No row
+  carries an "Inner screen" / "Cover screen" hint there, and no heading is left over an empty
+  group. Origami asks one check for this (`FoldDevice.isFoldable`; a fold-only row is
+  `OrigamiAnchor(foldOnly = true)`), and Developer options › Act as a phone that doesn't fold shows
+  it on a foldable. Words for the fold options, where a heading is needed: **Foldable screens**
+  (not "Both screens"), so it is clear they are for folding phones. EG and EF have no fold options
+  of their own; they follow the launcher.
 - Not covered (these may stay disabled): a guard that stops you turning off the last one of a set
   (Glance date/time), a limit reached (football teams full), a button that is busy or already done
   (backup running, permission already allowed), and fields that aren't valid yet (Save).
@@ -196,7 +207,7 @@ For the same-screen case:
   Hide over the keyboard, and Add new apps to Home under Lock layout). When every row of a group
   hides, hide the group with its heading.
 
-Fixes under this rule: Origami #135 (Dock › Strip height/width hide for a left/right edge handle),
+Fixes under this rule: Origami #138 (a phone that doesn't fold hides every fold option), Origami #135 (Dock › Strip height/width hide for a left/right edge handle),
 Origami #136 (drift D12).
 
 ## 5. Home surfaces
@@ -263,7 +274,7 @@ see-through backdrop (not on a card) gets a soft shadow.
 2. Colours come from the scheme roles in section 3. No hex values in UI code (the exceptions are listed).
 3. Only one accent. Grey for everything secondary. No tinted tags or pills for scope or status.
 4. No tick unless the component already draws one (4.3).
-5. A row blocked by another setting on the same screen is hidden with `ExpandAndShrink` / `AnimatedVisibility`, not greyed out; a row blocked by something off-screen (permission, missing app, account) stays visible with a short reason and a tap to fix. Never grey with no explanation; keep its stored value and hide it from search. Screen-only settings are the exception: grey "Inner screen"/"Cover screen" hint, still editable (4.7).
+5. A row blocked by another setting on the same screen is hidden with `ExpandAndShrink` / `AnimatedVisibility`, not greyed out; a row blocked by something off-screen (permission, missing app, account) stays visible with a short reason and a tap to fix. Never grey with no explanation; keep its stored value and hide it from search. Screen-only settings are the exception: grey "Inner screen"/"Cover screen" hint, still editable, on a foldable; on a device that doesn't fold every fold option hides (4.7).
 6. Segmented labels never truncate: short labels, and fall back to a list-choice row when they'd ellipsise; no grey line repeating the selected label (4.3a).
 7. At most one grey line per row. Switch titles say what "on" does. UK English. Absolute dates.
 8. At most one preview per screen, and only for a visual choice (4.6).
