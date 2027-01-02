@@ -116,6 +116,14 @@ Ticks appear **only** where the component draws one itself today:
 
 Don't add a tick to any other button, tile, chip, card or row. A mock that shows one anywhere else is wrong.
 
+### 4.3a Segmented labels never truncate (Alex, 2 Jan 2027 07:49)
+
+- A segmented button label must **never** ellipsise or clip ("Autom…", "Always sh…" is a bug).
+- Write short labels: aim for about 10 characters or fewer, in every language.
+- If any label would still ellipsise at the current width and font scale (cover screen, large text), the component **falls back to a list-choice row**: title plus the current value as its grey line, tapping opens a choice sheet/radio page. The fallback is decided by measuring, not by screen name.
+- The grey helper line under a segmented row must not repeat the selected label; it says something the buttons don't.
+- Components: EF `SegmentedPreference` (fallback being added), Origami `OrigamiSegmentedRow` (should get the same fallback), EG segmented rows follow the same rule.
+
 ### 4.4 Buttons and confirm flows
 
 | Case | Spec |
@@ -250,13 +258,14 @@ see-through backdrop (not on a card) gets a soft shadow.
 3. Only one accent. Grey for everything secondary. No tinted tags or pills for scope or status.
 4. No tick unless the component already draws one (4.3).
 5. A row blocked by another setting on the same screen is hidden with `ExpandAndShrink` / `AnimatedVisibility`, not greyed out; a row blocked by something off-screen (permission, missing app, account) stays visible with a short reason and a tap to fix. Never grey with no explanation; keep its stored value and hide it from search. Screen-only settings are the exception: grey "Inner screen"/"Cover screen" hint, still editable (4.7).
-6. At most one grey line per row. Switch titles say what "on" does. UK English. Absolute dates.
-7. At most one preview per screen, and only for a visual choice (4.6).
-8. Anything that moves items gets Apply/Cancel first and Undo after.
-9. Sheets open once at full height, with no bounce and no blank frames. The Glance pager slides.
-10. EG/EF: the screen must make sense with another launcher as home. Glass only comes from `GlassKeys`.
-11. Mocks: draw only the real components. Review markers go outside the phone frame and never ship.
-12. New component or rule? Add it to this file in the same PR, or in an origami-core PR that the app PR links.
+6. Segmented labels never truncate: short labels, and fall back to a list-choice row when they'd ellipsise; no grey line repeating the selected label (4.3a).
+7. At most one grey line per row. Switch titles say what "on" does. UK English. Absolute dates.
+8. At most one preview per screen, and only for a visual choice (4.6).
+9. Anything that moves items gets Apply/Cancel first and Undo after.
+10. Sheets open once at full height, with no bounce and no blank frames. The Glance pager slides.
+11. EG/EF: the screen must make sense with another launcher as home. Glass only comes from `GlassKeys`.
+12. Mocks: draw only the real components. Review markers go outside the phone frame and never ship.
+13. New component or rule? Add it to this file in the same PR, or in an origami-core PR that the app PR links.
 
 ## 9. Keeping it current
 
