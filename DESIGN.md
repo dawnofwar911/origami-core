@@ -87,6 +87,7 @@ persimmon `#FFB59A` dark / `#E8643C` light, `origamiDotColor()`), and the dock's
 | Action row | Title in `primary` (e.g. "Create backup"); destructive ones in `error` | `OrigamiRowDecor.Tone` |
 | List choice | Bottom sheet of radio rows. 2–3 short choices become segmented buttons instead | `ListPreference`, `fitsSegmented()` |
 | Radio page | A page of radio rows with an optional grey description | `OrigamiRadioRow`, EF `RadioPreference` |
+| Row that doesn't apply | **Hidden, not greyed out.** It slides away (expand/shrink + fade) while it doesn't apply, keeps its stored value, and comes back when it applies again. See 4.7 | Origami `ExpandAndShrink(visible = …)`; EG/EF `AnimatedVisibility` |
 | Screen hint | A grey line "Inner screen" / "Cover screen" on a setting that only applies to one screen, shown while you're editing the other. It stays visible and editable | `ScreenOnlyGate`, `OrigamiRowDecor.screenHint` |
 | Per-screen pill | Cover/Inner pill in the top bar while separate settings are on; long-press opens the sheet | `PerScreenPill` |
 | Differs dot | 9 dp dot after the title when the other screen has a different value; tap for the tooltip (Match, Compare all) | `OrigamiDifferDot` |
@@ -148,6 +149,30 @@ Don't add a tick to any other button, tile, chip, card or row. A mock that shows
 - **Reference:** Home screen › Dock › Dock style (`HomeDockStylePickerRow`: one picture per style in
   the sheet, on the real wallpaper).
 
+### 4.7 Rows that don't apply (hide, don't grey out)
+
+A setting that doesn't apply in the current state is **hidden**, not shown disabled. Rule (Alex, 2 Jan 2027):
+
+- Wrap the row in the existing animated-visibility pattern, don't invent a new one:
+  Origami `ExpandAndShrink(visible = condition) { OrigamiAnchor(…) { … } }`
+  (`components/layout/ExpandAndShrink.kt`: `AnimatedVisibility` with `expandVertically() + fadeIn()` /
+  `shrinkVertically() + fadeOut()`), as Glass › Texture style/intensity, Home labels size, Tilt and
+  Folders already do. EG/EF: `AnimatedVisibility` with the same enter/exit.
+- The stored value is never changed or reset when the row hides. It reappears with that value when
+  it applies again.
+- Don't leave a greyed row with an "only works when…" line instead. If the reason isn't obvious, the
+  row that controls it (the switch or choice above) may carry one grey line.
+- Settings search must not offer a hidden row: Origami gives its index entry the matching
+  `OrigamiRowCondition` (`shownWhen = …`), e.g. `DOCK_BOTTOM` for Dock › Strip height/width.
+- **Exception: screen-only settings.** A setting that only applies to one screen keeps the grey
+  "Inner screen" / "Cover screen" hint and stays visible and editable while you edit the other screen
+  (`ScreenOnlyGate`, 4.1). Don't hide those.
+- Not covered (these may stay disabled): a guard that stops you turning off the last one of a set
+  (Glance date/time), a limit reached (football teams full), a button that is busy or already done
+  (backup running, permission already allowed), and fields that aren't valid yet (Save).
+
+First fix under this rule: Origami #135, Dock › Strip height/width hide for a left/right edge handle.
+
 ## 5. Home surfaces
 
 ### 5.1 Glass
@@ -193,7 +218,7 @@ see-through backdrop (not on a card) gets a soft shadow.
 | # | Where | What differs | Suggested fix |
 |---|---|---|---|
 | D1 | Segmented buttons | Two looks: Origami `OrigamiSegmentedRow` = M3 expressive connected `ToggleButton` (filled `primary` selected, `surfaceContainerHighest` unselected, 18 dp check). Origami Updates › Update channel, EG `SegmentedPreference` and EF `SegmentedPreference` = classic outlined M3 `SegmentedButton` (default colours and check) | Agree on one (Alex to choose); then switch the others over in one PR per app |
-| D2 | Check ticks | Both segmented styles already show a check on the selected segment, so the idea that "no other button has ticks" doesn't hold for segmented buttons. Only tiles, chips and action buttons have no tick | Alex to confirm on device: keep the tick on segments, or drop it in all three apps (override `icon = {}` / remove the Icon) |
+| D2 | Check ticks | ~~Both segmented styles show a check on the selected segment~~ **Resolved (Alex, 2 Jan 2027 06:39): keep the tick on the selected segment in all three apps. It is the standard** (4.3) | None. Don't remove it |
 | D3 | Glance & Feed › Size and position | Height/Width use `FilterChip`s (`OrigamiGlanceUnified.Chips`) for a single choice | Segmented buttons (v3 audit, change A3) |
 | D4 | Same page | Now/After preview pair pops in mid-page (two previews) | One live preview pinned at the top (v3 A1) |
 | D5 | Secondary row buttons | Origami uses TextButton Cancel + filled Apply; EG "Change in Origami" uses `OutlinedButton`; EF Health uses `FilledTonalButton`; EG/EF Updates sheet Cancel uses `OutlinedButton`, Origami dialogs `TextButton` | Dialog/confirm = TextButton + filled; a button inside a row = tonal. Pick one and write it here |
@@ -203,6 +228,8 @@ see-through backdrop (not on a card) gets a soft shadow.
 | D9 | Settings motion code | Same spec, but two implementations: EG/EF `SettingsFrames` (frame-tested) vs Origami's soup `materialSharedAxisX` (fades may overlap) | Check Origami frame by frame; port `SettingsFrames` if text overlaps |
 | D10 | Fonts | Origami Sans on fresh Origami installs; EG/EF use the system font | Leave for now; decide if EG/EF should follow Origami's font when using the launcher's colours |
 | D11 | Tile vs segment selection | Tile selected = `primaryContainer`, segment selected = `primary` | Acceptable (tiles are big); don't add a third style |
+| D12 | Greyed instead of hidden (Origami) | Still disabled while they don't apply: Dock › Hide over the keyboard mode (`OrigamiPagesDock` `enabled = hideKeyboard`); Home › Add new apps to Home while the layout is locked (`OrigamiPages` `enabled = !lock`); Glance & Feed › Background plate on a 1-row Glance (`OrigamiGlanceUnified` `enabled = storedRows >= 2`); Feed switch when no feed app is installed (`OrigamiPagesApps` `enabled = feedAvailable`); Developer › Force screen profile (`OrigamiPagesDeveloper` `enabled = ui.enabled`) | Hide with `ExpandAndShrink` (4.7) and add the `OrigamiRowCondition`. Feed switch: keep one grey line saying why, since it is the page's main switch |
+| D13 | Greyed instead of hidden (EG) | House › Find with (Cast, Home Assistant) and Leave out when Include is off (`SettingsPages` `enabled = include`); Date › Calendar when Show date is off (`SettingsPages` `enabled = showDate`); Weather warnings › Met Office region for MeteoAlarm, and MeteoAlarm country/area for Met Office (`SettingsWeatherExtras`, commented "shown always"); Energy cheap/peak thresholds with no supplier (`SettingsEnergy` `enabled = supplier != null`); Devices › Low battery level when the nudge is off (`SettingsCommuteDevices` `enabled = nudge`) | `AnimatedVisibility` per 4.7 (EG project) |
 
 ## 8. Before you build UI (checklist)
 
@@ -210,13 +237,14 @@ see-through backdrop (not on a card) gets a soft shadow.
 2. Colours come from the scheme roles in section 3. No hex values in UI code (the exceptions are listed).
 3. Only one accent. Grey for everything secondary. No tinted tags or pills for scope or status.
 4. No tick unless the component already draws one (4.3).
-5. At most one grey line per row. Switch titles say what "on" does. UK English. Absolute dates.
-6. At most one preview per screen, and only for a visual choice (4.6).
-7. Anything that moves items gets Apply/Cancel first and Undo after.
-8. Sheets open once at full height, with no bounce and no blank frames. The Glance pager slides.
-9. EG/EF: the screen must make sense with another launcher as home. Glass only comes from `GlassKeys`.
-10. Mocks: draw only the real components. Review markers go outside the phone frame and never ship.
-11. New component or rule? Add it to this file in the same PR, or in an origami-core PR that the app PR links.
+5. A row that doesn't apply right now is hidden with `ExpandAndShrink` / `AnimatedVisibility`, not greyed out; keep its stored value and hide it from search. Screen-only settings are the exception: grey "Inner screen"/"Cover screen" hint, still editable (4.7).
+6. At most one grey line per row. Switch titles say what "on" does. UK English. Absolute dates.
+7. At most one preview per screen, and only for a visual choice (4.6).
+8. Anything that moves items gets Apply/Cancel first and Undo after.
+9. Sheets open once at full height, with no bounce and no blank frames. The Glance pager slides.
+10. EG/EF: the screen must make sense with another launcher as home. Glass only comes from `GlassKeys`.
+11. Mocks: draw only the real components. Review markers go outside the phone frame and never ship.
+12. New component or rule? Add it to this file in the same PR, or in an origami-core PR that the app PR links.
 
 ## 9. Keeping it current
 
