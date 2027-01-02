@@ -122,7 +122,7 @@ Don't add a tick to any other button, tile, chip, card or row. A mock that shows
 - Write short labels: aim for about 10 characters or fewer, in every language.
 - If any label would still ellipsise at the current width and font scale (cover screen, large text), the component **falls back to a list-choice row**: title plus the current value as its grey line, tapping opens a choice sheet/radio page. The fallback is decided by measuring, not by screen name.
 - The grey helper line under a segmented row must not repeat the selected label; it says something the buttons don't.
-- Components: EF `SegmentedPreference` (fallback being added), Origami `OrigamiSegmentedRow` (should get the same fallback), EG segmented rows follow the same rule.
+- Components: EF `SegmentedPreference` (fallback being added), Origami `OrigamiSegmentedRow` (has it since Origami #136: measures each label with `labelLarge` at the row's width, room for the check on every button, and falls back to the `ListPreference` radio sheet; cover labels shortened: Dock Trigger Left/Right, Auto-hide Off, Search bar width Icons, time format System/12-hour/24-hour, Force screen profile Auto), EG segmented rows follow the same rule.
 
 ### 4.4 Buttons and confirm flows
 
@@ -191,7 +191,13 @@ For the same-screen case:
   (Glance date/time), a limit reached (football teams full), a button that is busy or already done
   (backup running, permission already allowed), and fields that aren't valid yet (Save).
 
-First fix under this rule: Origami #135, Dock › Strip height/width hide for a left/right edge handle.
+- Put a row that hides **under** the switch or choice that controls it, so turning that switch
+  doesn't move it out from under your finger (Origami #136 moved Dock › Over the keyboard under
+  Hide over the keyboard, and Add new apps to Home under Lock layout). When every row of a group
+  hides, hide the group with its heading.
+
+Fixes under this rule: Origami #135 (Dock › Strip height/width hide for a left/right edge handle),
+Origami #136 (drift D12).
 
 ## 5. Home surfaces
 
@@ -237,7 +243,7 @@ see-through backdrop (not on a card) gets a soft shadow.
 
 | # | Where | What differs | Suggested fix |
 |---|---|---|---|
-| D1 | Segmented buttons | ~~Two looks: Origami `OrigamiSegmentedRow` (connected, filled) vs classic outlined M3 `SegmentedButton` in Origami Updates › Update channel, EG and EF `SegmentedPreference`~~ **Resolved (Alex, 2 Jan 2027 07:15): one style in all three apps, Origami's filled connected look (`OrigamiSegmentedRow`: M3 expressive connected `ToggleButton`, filled `primary` selected, `surfaceContainerHighest` unselected, 18 dp check kept per D2)** | EG/EF are switching `SegmentedPreference` over (their projects); Origami Updates › Update channel still uses the outlined `SegmentedButton` and should move to `OrigamiSegmentedRow` |
+| D1 | Segmented buttons | ~~Two looks: Origami `OrigamiSegmentedRow` (connected, filled) vs classic outlined M3 `SegmentedButton` in Origami Updates › Update channel, EG and EF `SegmentedPreference`~~ **Resolved (Alex, 2 Jan 2027 07:15): one style in all three apps, Origami's filled connected look (`OrigamiSegmentedRow`: M3 expressive connected `ToggleButton`, filled `primary` selected, `surfaceContainerHighest` unselected, 18 dp check kept per D2)** | EG/EF are switching `SegmentedPreference` over (their projects). Origami Updates › Update channel moved to `OrigamiSegmentedRow` (Origami #136, 2 Jan 2027) |
 | D2 | Check ticks | ~~Both segmented styles show a check on the selected segment~~ **Resolved (Alex, 2 Jan 2027 06:39): keep the tick on the selected segment in all three apps. It is the standard** (4.3) | None. Don't remove it |
 | D3 | Glance & Feed › Size and position | Height/Width use `FilterChip`s (`OrigamiGlanceUnified.Chips`) for a single choice | Segmented buttons (v3 audit, change A3) |
 | D4 | Same page | Now/After preview pair pops in mid-page (two previews) | One live preview pinned at the top (v3 A1) |
@@ -248,7 +254,7 @@ see-through backdrop (not on a card) gets a soft shadow.
 | D9 | Settings motion code | Same spec, but two implementations: EG/EF `SettingsFrames` (frame-tested) vs Origami's soup `materialSharedAxisX` (fades may overlap) | Check Origami frame by frame; port `SettingsFrames` if text overlaps |
 | D10 | Fonts | Origami Sans on fresh Origami installs; EG/EF use the system font | Leave for now; decide if EG/EF should follow Origami's font when using the launcher's colours |
 | D11 | Tile vs segment selection | Tile selected = `primaryContainer`, segment selected = `primary` | Acceptable (tiles are big); don't add a third style |
-| D12 | Greyed instead of hidden (Origami) | Still disabled while they don't apply: Dock › Hide over the keyboard mode (`OrigamiPagesDock` `enabled = hideKeyboard`); Home › Add new apps to Home while the layout is locked (`OrigamiPages` `enabled = !lock`); Glance & Feed › Background plate on a 1-row Glance (`OrigamiGlanceUnified` `enabled = storedRows >= 2`); Feed switch when no feed app is installed (`OrigamiPagesApps` `enabled = feedAvailable`); Developer › Force screen profile (`OrigamiPagesDeveloper` `enabled = ui.enabled`) | Hide with `ExpandAndShrink` (4.7) and add the `OrigamiRowCondition`. Feed switch: keep one grey line saying why, since it is the page's main switch |
+| D12 | Greyed instead of hidden (Origami) | ~~Still disabled while they don't apply: Dock › Hide over the keyboard mode; Home › Add new apps to Home while the layout is locked; Glance & Feed › Background plate on a 1-row Glance; Feed switch when no feed app is installed; Developer › Force screen profile~~ **Resolved (Origami #136, 2 Jan 2027)** by the 4.7 table. Same-screen blockers hide (`ExpandAndShrink` + `OrigamiRowCondition`): keyboard mode (`DOCK_HIDE_KEYBOARD`, moved under Hide over the keyboard), Add new apps (`HOME_UNLOCKED`, moved under Lock layout), the plate's Look group on a 1-row Glance. Off-screen blockers stay with a reason and a fix: Show feed "Needs Enhanced Feed · Get it" (opens the download, "Open it" when installed), Force screen profile "Needs separate settings for each screen · Turn off Same settings on both screens" (tap goes to the Settings home) | None |
 | D13 | Greyed instead of hidden (EG) | House › Find with (Cast, Home Assistant) and Leave out when Include is off (`SettingsPages` `enabled = include`); Date › Calendar when Show date is off (`SettingsPages` `enabled = showDate`); Weather warnings › Met Office region for MeteoAlarm, and MeteoAlarm country/area for Met Office (`SettingsWeatherExtras`, commented "shown always"); Energy cheap/peak thresholds with no supplier (`SettingsEnergy` `enabled = supplier != null`); Devices › Low battery level when the nudge is off (`SettingsCommuteDevices` `enabled = nudge`) | `AnimatedVisibility` per 4.7 (EG project) |
 
 ## 8. Before you build UI (checklist)
