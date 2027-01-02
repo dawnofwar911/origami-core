@@ -13,6 +13,8 @@ kept in one place so the three apps can't drift apart.
 
 `DESIGN.md` is the shared design language (colours, type, settings components, wording, motion, previews) for all three apps: read it before any UI work.
 
+`TESTING.md` is the shared testing rule for all three apps ("Tests: edit before you add": class-named test files, one test per rule, tables for cases, delete tests with the code they test): read it before adding or changing tests.
+
 Glance and feed logic lives in the Enhanced Glance and Enhanced Feed apps; this repo holds only the shared wire contract.
 
 ## Colours (all three apps)
