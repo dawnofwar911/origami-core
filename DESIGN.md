@@ -154,6 +154,17 @@ Don't add a tick to any other button, tile, chip, card or row. A mock that shows
 
 A setting that doesn't apply in the current state is **hidden**, not shown disabled. Rule (Alex, 2 Jan 2027):
 
+**Hide or explain? It depends on where the blocker is** (Alex, 2 Jan 2027 07:46):
+
+| Blocker | Do | Example |
+|---|---|---|
+| Another setting on the **same screen** (the user can see why) | **Hide** the row (below), value kept, out of search | Dock › Strip height/width while the dock is on a left/right edge; Date › Calendar while Show date is off |
+| Something the user **can't see on that screen**: a missing permission, an app not installed, an account or connection not set up | **Keep the row visible** with one short grey reason and a tap to fix | "Needs Calendar access · Allow"; "Needs Enhanced Feed · Get it"; "Connect Home Assistant · Set up" |
+
+A greyed-out row with no explanation is never allowed. The reason line is the row's one grey line (one grey line max, section 2); the fix is a tap on the row or its tonal button (4.4).
+
+For the same-screen case:
+
 - Wrap the row in the existing animated-visibility pattern, don't invent a new one:
   Origami `ExpandAndShrink(visible = condition) { OrigamiAnchor(…) { … } }`
   (`components/layout/ExpandAndShrink.kt`: `AnimatedVisibility` with `expandVertically() + fadeIn()` /
@@ -238,7 +249,7 @@ see-through backdrop (not on a card) gets a soft shadow.
 2. Colours come from the scheme roles in section 3. No hex values in UI code (the exceptions are listed).
 3. Only one accent. Grey for everything secondary. No tinted tags or pills for scope or status.
 4. No tick unless the component already draws one (4.3).
-5. A row that doesn't apply right now is hidden with `ExpandAndShrink` / `AnimatedVisibility`, not greyed out; keep its stored value and hide it from search. Screen-only settings are the exception: grey "Inner screen"/"Cover screen" hint, still editable (4.7).
+5. A row blocked by another setting on the same screen is hidden with `ExpandAndShrink` / `AnimatedVisibility`, not greyed out; a row blocked by something off-screen (permission, missing app, account) stays visible with a short reason and a tap to fix. Never grey with no explanation; keep its stored value and hide it from search. Screen-only settings are the exception: grey "Inner screen"/"Cover screen" hint, still editable (4.7).
 6. At most one grey line per row. Switch titles say what "on" does. UK English. Absolute dates.
 7. At most one preview per screen, and only for a visual choice (4.6).
 8. Anything that moves items gets Apply/Cancel first and Undo after.
