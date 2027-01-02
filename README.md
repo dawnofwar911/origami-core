@@ -11,6 +11,8 @@ kept in one place so the three apps can't drift apart.
 | `fixtures/glance-wide-v1/` | JSON fixtures of the glance-wide v1 Bundles with the host's expected decisions, shared by Origami's and Enhanced Glance's tests. The contract itself: Origami's `docs/contracts/glance-wide-v1.md`. |
 | `fixtures/glance-settings-v1/` | glance-settings v1 (`GlanceSettings`): Enhanced Glance's settings schema (getSettings / setSetting), Origami's getHost with `hostSettings`, and the fit / size-request cases both apps must agree on. The contract: Origami's `docs/contracts/glance-settings-v1.md`. |
 
+`DESIGN.md` is the shared design language (colours, type, settings components, wording, motion, previews) for all three apps: read it before any UI work.
+
 Glance and feed logic lives in the Enhanced Glance and Enhanced Feed apps; this repo holds only the shared wire contract.
 
 ## Colours (all three apps)

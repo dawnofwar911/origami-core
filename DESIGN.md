@@ -1,0 +1,226 @@
+# Design language: Origami, Enhanced Glance, Enhanced Feed
+
+The one look and feel for all three apps. **Read this before you design, mock or build any UI in
+Origami, Enhanced Glance (EG) or Enhanced Feed (EF).** When you find a difference between this document and the code, either fix the code or
+update this document in the same PR. Don't let the two drift apart.
+
+Written from the real code on 2 Jan 2027: Origami `main` b5f3320, EG `main` 080178b, EF `main`
+eaee24b, plus Origami's settings preview audit (v3). File paths: Origami
+`lawnchair/src/app/lawnchair/...`, EG `app/src/main/java/dev/dawnofwar911/enhancedglance/...`, EF
+`app/src/main/java/dev/dawnofwar911/enhancedfeed/...`.
+
+## 1. Taste (Alex's standing rules)
+
+| Rule | What it means in practice |
+|---|---|
+| Quiet | Nothing shouts. No badges, banners, colour blocks or extra chrome unless a fault needs fixing. |
+| One accent | The scheme's `primary` is the only accent colour. Alex's is peach (System palette from his wallpaper, about `#F4BA88` dark). Never hard-code it. |
+| Grey secondary text | Summaries, hints, scope words and footnotes use `onSurfaceVariant`. Never the accent. |
+| Minimal helper text | At most **one grey line** under a row. Leave it out when the title already says it. |
+| No coloured tags | Scope and status go in a plain grey line ("Inner screen"), never in a tinted chip or pill. Review markers in mocks ("NEW", "CHANGED") are annotations and must never ship as UI. |
+| Ticks only where the component has them | Don't add a check or tick to a button, chip, tile or row. Use only the ticks the existing components already draw (see 4.3). |
+| No bounce | Springs have no overshoot. Sheets open once at full height. |
+| No blank frames | Something is drawn in every frame. No two pages' text at once, no empty strip mid-swipe. |
+| Match, don't invent | Reuse the component the apps already have. A new component needs Alex's OK and an entry here. |
+
+## 2. Wording
+
+| Rule | Good | Avoid |
+|---|---|---|
+| Name a switch by what it does when on | "Inner screen uses cover home" | "Same home screen on both screens" |
+| Short labels (buttons ≤ 2 words, segments ≤ 16 chars) | "Copy cover home", "Start fresh" | "Copy cover home to inner screen" |
+| One grey line max, plain words | "Also labels and dock" | A paragraph explaining the feature |
+| Personal, not generic | "Stories you keep reading" | "Content based on user behaviour" |
+| UK English | colour, customise, centre, licence (noun) | color, customize |
+| Absolute dates and times | "Fri 3 Jan, 09:00", "Snow from Fri 3 am" | "in 2 days", "next week" (except live countdowns) |
+| Screens | "Cover screen", "Inner screen", "Cover and inner screen" | "outer display", "main screen" |
+| Make sense without Origami | EG and EF settings read correctly when another launcher is home; Origami-only rows are hidden, not left unexplained | "Requires Origami" on a row nobody can use |
+| Sentence case | "Glance size" | "Glance Size" |
+
+## 3. Colour and type tokens
+
+All three apps default to **System**: the system tonal palettes read through the Context the UI is
+drawn in, re-read on every configuration change, and mapped with Lawnchair's `toComposeColorScheme`
+(origami-core README, "Colours"). Origami's own palette (`theme/color/OrigamiColorScheme.kt`: navy
+`#1C2A50` accents, paper seed `#A9855A` neutrals, persimmon `#D2603A` tertiary) is its default for
+fresh installs and applies only when the accent is not System. EG and EF can opt in to "Use
+launcher's colours" (`LauncherColors`) while Origami is home.
+
+| Role | Used for | Dark on Alex's phone (sampled) |
+|---|---|---|
+| `background` / `surface` | Page, floor (the same colour, so nothing shows behind a sliding page) | `#17120C` |
+| `surfaceContainer` | Settings row cards (`PreferenceTemplate`, segmented list colours) | `#231E1B` |
+| `surfaceContainerHigh` | Dialogs (`OrigamiDialogs`), Glance size cards | — |
+| `surfaceContainerHighest` | Unselected segments and tiles, the per-screen pill | — |
+| `primary` | The accent: section headings, selected segment, switches, primary buttons, pill, action rows | `#F4BA88` |
+| `onPrimary` | Text and ticks on `primary` | — |
+| `primaryContainer` / `onPrimaryContainer` | Selected tile in `OrigamiTilePicker` only | — |
+| `onSurface` | Titles | — |
+| `onSurfaceVariant` | Summaries, hints, icons at the start of rows, footnotes | — |
+| `tertiary` | Only for peeking at the other screen's settings (pill tint, "Editing Cover screen") | — |
+| `error` | Destructive action rows (`OrigamiRowDecor.Tone.DANGER`) | — |
+
+Documented exceptions (don't copy them anywhere else): the per-screen **differs dot** (9 dp, hard-coded
+persimmon `#FFB59A` dark / `#E8643C` light, `origamiDotColor()`), and the dock's drop highlight
+(`dock/DockStyle.peach`, 18 % wash). See Drift.
+
+| Type (M3 roles) | Used for |
+|---|---|
+| `titleMedium` | Row titles (`PreferenceTemplate`) |
+| `bodyMedium` | Row summaries, the grey line, choice summaries at the end of a title |
+| `titleSmall` + `primary` | Section heading above a card (`PreferenceGroup`, 48 dp tall, 32 dp inset) |
+| `labelLarge` | Segment and tile labels, pills ("New stories", SemiBold) |
+| Font | Origami Sans on fresh Origami installs (`FontCache.origamiText` / `origamiTextMedium`); existing installs keep theirs. EG and EF use the system font. |
+
+## 4. Settings components
+
+### 4.1 Page and rows
+
+| Part | Spec | Code |
+|---|---|---|
+| Page | Large collapsing title; on an expanded screen (≥ 840 × 480 dp) the home list stays on the left at 420 dp with the open category highlighted | Origami `PreferenceScaffold`, EG/EF same pattern (EF `docs/SETTINGS.md`) |
+| Card | Rows joined into one rounded card with M3's segmented gap, `surfaceContainer` | `PreferenceGroup` / `PreferenceTemplate` (all three) |
+| Heading | Optional, `titleSmall` in `primary`, above the card; optional grey description below it | `PreferenceGroup(heading = …)` |
+| Row | 24 dp outlined start icon in `onSurfaceVariant` (text at 56 dp); title; one grey summary line; end: chevron/nothing (page), switch, or value | `PreferenceTemplate`, `ClickablePreference`, `SwitchPreference` |
+| Category row (home) | 24 dp icon in a 32 dp box, title, summary of current values | `PreferenceCategory` |
+| Switch | M3 `Switch`; thumb shows **check when on, close when off** (the switch's own icons) | Origami `SwitchPreference`, EG `SettingsComponents.kt`, EF `PreferenceComponents.kt` |
+| Action row | Title in `primary` (e.g. "Create backup"); destructive ones in `error` | `OrigamiRowDecor.Tone` |
+| List choice | Bottom sheet of radio rows. 2–3 short choices become segmented buttons instead | `ListPreference`, `fitsSegmented()` |
+| Radio page | A page of radio rows with an optional grey description | `OrigamiRadioRow`, EF `RadioPreference` |
+| Screen hint | A grey line "Inner screen" / "Cover screen" on a setting that only applies to one screen, shown while you're editing the other. It stays visible and editable | `ScreenOnlyGate`, `OrigamiRowDecor.screenHint` |
+| Per-screen pill | Cover/Inner pill in the top bar while separate settings are on; long-press opens the sheet | `PerScreenPill` |
+| Differs dot | 9 dp dot after the title when the other screen has a different value; tap for the tooltip (Match, Compare all) | `OrigamiDifferDot` |
+
+### 4.2 Choices
+
+| Control | When | Look |
+|---|---|---|
+| **Segmented buttons** | 2–3 short choices (≤ 16 chars each) on one row | Label, then buttons under it, 40 dp, full width. See 4.3 on ticks and Drift on the two styles. |
+| **Tile picker** | A visual preset that's hard to describe in words (Folders › Style) | 90 dp tiles, 14 dp corners, 48 dp picture; selected = `primaryContainer`, SemiBold label; **no tick** (`OrigamiTilePicker`) |
+| **Swatch row** | Accent colour | 46 dp circles, selected one has a 2.5 dp `primary` ring and a tick (`OrigamiSwatchRow`) |
+| **Chips** | Sets you add to or remove from (topics, muted words, leagues) | M3 `InputChip` / `SuggestionChip` / `FilterChip` with no leading tick. Not for single choices (use segmented buttons) |
+| **Slider** | Continuous values | `SliderPreference` with haptics; screen hint above the track |
+
+### 4.3 Ticks (the rule that started this doc)
+
+Ticks appear **only** where the component draws one itself today:
+
+| Component | Tick |
+|---|---|
+| Switch thumb | check on / close off (all three apps) |
+| Segmented buttons | selected segment shows a check: Origami `OrigamiSegmentedRow` draws `Icons.Filled.Check` 18 dp + 6 dp gap; M3 `SegmentedButton` (Origami Updates, EG, EF) shows its default selected icon, which is a check |
+| Swatch | check on the selected colour |
+| Dialog checkbox | `MaterialCheckBox`, `primary` box, `onPrimary` tick |
+| Football team picker | check on a team you follow (EG/EF) |
+
+Don't add a tick to any other button, tile, chip, card or row. A mock that shows one anywhere else is wrong.
+
+### 4.4 Buttons and confirm flows
+
+| Case | Spec |
+|---|---|
+| Change that moves things (Glance size) | Nothing saves until **Apply**. Then **Cancel** (`TextButton`) + **Apply** (filled `Button`), end-aligned under the control. Back or leaving the page cancels |
+| After a change that moved items | A home-screen snackbar with **Undo**. In Settings there's also an "Undo last …" row in its own card, shown only while there's something to undo (`GlanceResizeUndoGroup`) |
+| Dialog buttons | Text buttons in the accent, 12 % accent ripple (`OrigamiDialogs.styleButton`) |
+| Primary action on a Glance card | Filled pill in the wallpaper accent, no text shadow (ringing timer's **Stop**); others tonal (2-row) or outlined (1-row) (`GlanceButtonStyle`) |
+| Row fix (EF Health card) | `FilledTonalButton` at the row end |
+
+### 4.5 Dialogs and sheets
+
+- **Dialogs Origami opens from home** (folder Add apps/colour, Glance confirms, Pause app, update
+  prompts) use `OrigamiDialogs.builder()`: the Settings palette, Material 3 non-dynamic theme,
+  `surfaceContainerHigh`, 28 dp corners, `onSurface` title, `onSurfaceVariant` message, accent
+  buttons and checkboxes (#125). Never use the platform or dynamic-colour default. System dialogs
+  (app info, uninstall, widget bind) are left alone.
+- **Home sheets** (customise app/folder, resize, gesture warnings) use `ComposeBottomSheet` with
+  `LawnchairTheme(origami = true)`.
+- **Bottom sheets** open once at full height (`skipPartiallyExpanded = true`) with no spring
+  overshoot. This covers the Updates / What's new sheets (Origami #124, EG #59, EF #53). Load the
+  content first (a spinner on the row, 3 s timeout), then open the sheet.
+
+### 4.6 Previews (from the settings audit, v3)
+
+- **At most one inline preview per screen.** A picker sheet counts as its own screen.
+- Use a preview only for a visual choice that's hard to picture from words (columns, row height,
+  dock style, folder style). Switches and text choices get no preview.
+- The preview shows the real thing (live view on the wallpaper), pinned at the top and following the
+  screen being edited. No abstract drawings, and no Now/After pairs that pop in mid-page.
+- **Reference:** Home screen › Dock › Dock style (`HomeDockStylePickerRow`: one picture per style in
+  the sheet, on the real wallpaper).
+
+## 5. Home surfaces
+
+### 5.1 Glass
+
+| Rule | Detail |
+|---|---|
+| One source | Glass comes from the launcher's settings. Origami resolves it per surface with `BlurDrawableToken` → `GlassDrawable` (same shape, colour, opacity; opaque colours capped at the max opacity) |
+| Feed follows the launcher | EF draws glass and grain **only** from the `dev.dawnofwar911.glass.*` keys Origami sends (origami-core `GlassKeys` v2): `enabled`, `style` (`standard`/`liquid`), `radius`, `opacity`, `tint`, `wallpaper_capture`, `dark`, `texture` (`none`/`film`/`paper`, 128 px tile, seed 20260101), `texture_intensity` 0..1. Every key is optional. EF's own values apply only when the key is absent |
+| Opacity wording | "opacity" (higher = more opaque), never "transparency" |
+
+### 5.2 At a Glance cards
+
+| Style | Spec |
+|---|---|
+| 1-row card | Title 18 sp, shrinks one step to 16 sp before "…"; the subtitle is fitted from parts and never cut mid-word (`GlanceSubtitle`) |
+| Bold 2-row block | Eyebrow 14 sp (16 sp icon), headline 40 sp (30 sp on two lines, auto-sizes down to 24 sp), support 16 sp; 64 dp visual with 16 dp corners; buttons 34 dp pills, 14 sp, 8 dp gap; progress track 10 dp (`fold_glance_bold_dimens.xml`) |
+| Plate | Optional soft feathered plate, 28 dp corners, 20/16 dp padding, no stroke. With **Frosted glass** on, the same frosted home-backdrop glass as the wide layouts (`GlanceBoldView.plateDrawable`) |
+| Wide (inner screen, Glance ≥ 600 dp) | The card in front at hero size plus Origami-drawn detail panels and tiles on Origami's glass. One plate behind everything. Tiles follow the screen's Frosted glass setting. EG decides **what** to show, Origami decides **where and how big** (glance-wide v1) |
+| Pips / page dots | Inside the plate's bottom-left when a plate is on (`BcSmartspaceCard.setTallBottomInset`) |
+| Timer buttons | Role icons before the label (stop, pause, play, close, replay, restart_alt, more_time); only the primary button is filled (EG #56–#57, Origami #121) |
+
+### 5.3 Feed (EF)
+
+Card overflow (⋮) menus use M3 `DropdownMenuItem` with a leading icon (Follow/Unfollow, Mute/Unmute).
+"Why this story?" gives the strongest reason in plain words and leads to Your interests. The **New stories** pill is `primary`
+with an arrow-up icon and a `labelLarge` SemiBold label (EF #58 `NewStoriesPill`). Text drawn straight on the
+see-through backdrop (not on a card) gets a soft shadow.
+
+## 6. Motion
+
+| Rule | Detail |
+|---|---|
+| Settings pages | Shared axis X (30 dp slide, fade-through 105 ms out / 195 ms in, 300 ms). Two pages' text is never on screen together; backgrounds never slide. EG/EF: shared `SettingsFrames` + `SettingsBackProgress`; Origami: `materialSharedAxisX*` in `PreferenceNavigation` |
+| Predictive back | Page scales towards 90 %, corners to 28 dp, moves 24 dp; commit is one 300 ms timeline |
+| Glance pager | **Slide, don't fade.** Cards move with the finger; panels and tiles slide by the same fraction; nothing fades, so no frame is blank. When shapes differ, the swap happens at halfway, still sliding (`GlancePagerMotion`, #130/#131) |
+| No bounce | No spring overshoot anywhere (sheets, pill, dock handle) |
+| Fold motion | Unfold paper-crease about 350 ms; folders open like a sheet; never touch a view's alpha or visibility; everything is restored on end, cancel or a 1.2 s timeout (`docs/FOLD_MOTION.md`) |
+| Honour system scale | Animator scale 0 turns motion off |
+| Haptics | `TAP_LOW_EMPHASIS` (Origami MSDL) / `rememberFeedHaptics().tap()` when a choice changes, not when you re-tap the same one |
+
+## 7. Drift found (2 Jan 2027)
+
+| # | Where | What differs | Suggested fix |
+|---|---|---|---|
+| D1 | Segmented buttons | Two looks: Origami `OrigamiSegmentedRow` = M3 expressive connected `ToggleButton` (filled `primary` selected, `surfaceContainerHighest` unselected, 18 dp check). Origami Updates › Update channel, EG `SegmentedPreference` and EF `SegmentedPreference` = classic outlined M3 `SegmentedButton` (default colours and check) | Agree on one (Alex to choose); then switch the others over in one PR per app |
+| D2 | Check ticks | Both segmented styles already show a check on the selected segment, so the idea that "no other button has ticks" doesn't hold for segmented buttons. Only tiles, chips and action buttons have no tick | Alex to confirm on device: keep the tick on segments, or drop it in all three apps (override `icon = {}` / remove the Icon) |
+| D3 | Glance & Feed › Size and position | Height/Width use `FilterChip`s (`OrigamiGlanceUnified.Chips`) for a single choice | Segmented buttons (v3 audit, change A3) |
+| D4 | Same page | Now/After preview pair pops in mid-page (two previews) | One live preview pinned at the top (v3 A1) |
+| D5 | Secondary row buttons | Origami uses TextButton Cancel + filled Apply; EG "Change in Origami" uses `OutlinedButton`; EF Health uses `FilledTonalButton`; EG/EF Updates sheet Cancel uses `OutlinedButton`, Origami dialogs `TextButton` | Dialog/confirm = TextButton + filled; a button inside a row = tonal. Pick one and write it here |
+| D6 | Hard-coded colours | `DockStyle.peach` rgb(255,196,166)/(176,92,56) and `origamiDotColor()` `#FFB59A`/`#E8643C` ignore the scheme; on a non-peach accent they clash | Derive from `primary` (dock) and decide whether the dot should be `primary` or stay persimmon |
+| D7 | Second hue | Per-screen peek uses `tertiary` for the pill and the "Editing Cover screen" subtitle | Intentional (peek must look different); keep it to peek only |
+| D8 | EF "New" badge | `NewBadge` on suggested topics is a `primaryContainer` tag (`YourFeedSettings.kt`) | Against "no coloured tags": make it a grey line or drop it (EF project) |
+| D9 | Settings motion code | Same spec, but two implementations: EG/EF `SettingsFrames` (frame-tested) vs Origami's soup `materialSharedAxisX` (fades may overlap) | Check Origami frame by frame; port `SettingsFrames` if text overlaps |
+| D10 | Fonts | Origami Sans on fresh Origami installs; EG/EF use the system font | Leave for now; decide if EG/EF should follow Origami's font when using the launcher's colours |
+| D11 | Tile vs segment selection | Tile selected = `primaryContainer`, segment selected = `primary` | Acceptable (tiles are big); don't add a third style |
+
+## 8. Before you build UI (checklist)
+
+1. Read this file, then find the existing component for the job (section 4). Reuse it. Don't restyle it locally.
+2. Colours come from the scheme roles in section 3. No hex values in UI code (the exceptions are listed).
+3. Only one accent. Grey for everything secondary. No tinted tags or pills for scope or status.
+4. No tick unless the component already draws one (4.3).
+5. At most one grey line per row. Switch titles say what "on" does. UK English. Absolute dates.
+6. At most one preview per screen, and only for a visual choice (4.6).
+7. Anything that moves items gets Apply/Cancel first and Undo after.
+8. Sheets open once at full height, with no bounce and no blank frames. The Glance pager slides.
+9. EG/EF: the screen must make sense with another launcher as home. Glass only comes from `GlassKeys`.
+10. Mocks: draw only the real components. Review markers go outside the phone frame and never ship.
+11. New component or rule? Add it to this file in the same PR, or in an origami-core PR that the app PR links.
+
+## 9. Keeping it current
+
+- The canonical copy is `DESIGN.md` in **dawnofwar911/origami-core** (`main`). Each app keeps a
+  short `docs/DESIGN.md` that points here and doesn't copy it.
+- Changing a rule: open a PR here, list the apps it affects, and link the app PRs that follow it.
+- This file is documentation, not wire contract. Changing it doesn't need a core tag or a pin bump.
