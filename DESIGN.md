@@ -272,6 +272,7 @@ see-through backdrop (not on a card) gets a soft shadow.
 11. EG/EF: the screen must make sense with another launcher as home. Glass only comes from `GlassKeys`.
 12. Mocks: draw only the real components. Review markers go outside the phone frame and never ship.
 13. New component or rule? Add it to this file in the same PR, or in an origami-core PR that the app PR links.
+14. Tests for the change follow [TESTING.md](TESTING.md): extend the class's existing test file, add table rows rather than new tests, and add a screenshot golden only if it shows something no other golden does.
 
 ## 9. Keeping it current
 
